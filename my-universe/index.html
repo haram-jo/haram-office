@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="My universe">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" id="themeColor">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>My universe</title>
@@ -15,6 +15,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.json">
+<script>
+/* apply the saved theme before first paint */
+(function(){
+  try{
+    var t=localStorage.getItem("mu.theme.v1");
+    if(t!=="dark"&&t!=="light"){
+      t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+    }
+    document.documentElement.setAttribute("data-theme",t);
+    var m=document.getElementById("themeColor");
+    if(m) m.setAttribute("content",t==="dark"?"#0b0b0c":"#ffffff");
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --bg:#ffffff;
@@ -57,6 +71,12 @@ img{max-width:100%}
   color:var(--ink2);transition:background .15s ease,transform .12s ease}
 .icon-btn:active{background:#f3f0e9;transform:scale(.94)}
 .icon-btn svg{width:22px;height:22px}
+.hd-acts{display:flex;align-items:center;gap:2px;margin-right:-6px}
+.icon-btn.theme{width:38px;height:38px;margin-right:4px;color:#6f685c}
+.icon-btn.theme svg{width:18px;height:18px}
+.icon-btn.theme .i-sun{display:none}
+html[data-theme="dark"] .icon-btn.theme .i-moon{display:none}
+html[data-theme="dark"] .icon-btn.theme .i-sun{display:block}
 
 /* ── today card ── */
 .today{background:var(--cream);border-radius:24px;padding:24px 22px 16px;cursor:pointer;
@@ -246,6 +266,76 @@ img{max-width:100%}
   overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;box-shadow:0 8px 22px rgba(0,0,0,.16)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ── dark mode ── */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  background:#0b0b0c;
+  --bg:#0b0b0c;
+  --ink:#f5f5f5;
+  --ink2:#ddd9d1;
+  --muted:#9c968c;
+  --faint:#6f6a62;
+  --cream:#ece5d2;
+  --cream-ink:#3d372b;
+  --line:#232327;
+  --dark:#ece5d2;
+}
+html[data-theme="dark"] .icon-btn:active{background:#202024}
+html[data-theme="dark"] .icon-btn.theme{color:#cfc9bd}
+html[data-theme="dark"] .sec-hd .viewall{color:#948f86}
+html[data-theme="dark"] .note{color:#6c675f}
+html[data-theme="dark"] .search{background:#1b1b1f}
+html[data-theme="dark"] .search svg{color:#8a857c}
+html[data-theme="dark"] .search input::placeholder{color:#6f6a62}
+html[data-theme="dark"] .search .clear{background:#3a3a40;color:#0f0f11}
+html[data-theme="dark"] .chip{background:#1d1d21;color:#c8c2b7}
+html[data-theme="dark"] .chip.on{background:#ece5d2;color:#17160f}
+html[data-theme="dark"] .qcard .thumb{background:#1e1e22}
+html[data-theme="dark"] .empty{color:#7b766d}
+html[data-theme="dark"] .empty b{color:#c4beb3}
+html[data-theme="dark"] .fab{background:#ece5d2;color:#17160f;box-shadow:0 10px 26px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4)}
+html[data-theme="dark"] .ov{background:rgba(0,0,0,.62)}
+html[data-theme="dark"] .sheet{background:#131316;box-shadow:0 -14px 40px rgba(0,0,0,.55)}
+html[data-theme="dark"] .grab{background:#302f35}
+html[data-theme="dark"] .x{background:#232328;color:#a9a399}
+html[data-theme="dark"] .detail-img{background:#1a1a1e}
+html[data-theme="dark"] .detail-text{color:#f3efe7}
+html[data-theme="dark"] .detail-meta{color:#8e8980}
+html[data-theme="dark"] .detail-meta .dot{background:#4c4842}
+html[data-theme="dark"] .field-label{color:#8f8a80}
+html[data-theme="dark"] .memo{border-color:#2c2c32;background:#19191d}
+html[data-theme="dark"] .memo:focus{border-color:#4a4740;background:#1e1e23}
+html[data-theme="dark"] .memo::placeholder{color:#6b665e}
+html[data-theme="dark"] .cat-chip{background:#1f1f24;color:#c8c2b7}
+html[data-theme="dark"] .cat-chip.on{background:#ece5d2;color:#17160f}
+html[data-theme="dark"] .detail-actions{border-top-color:#26262b}
+html[data-theme="dark"] .del{color:#e0897f}
+html[data-theme="dark"] .del:active{background:#2a1c1a}
+html[data-theme="dark"] .saved-label{color:#7f7970}
+html[data-theme="dark"] .photo-drop{border-color:#35353c;background:#19191d;color:#b4aea3}
+html[data-theme="dark"] .photo-drop:active{border-color:#4a4740;background:#202025}
+html[data-theme="dark"] .ocr{color:#8f897f}
+html[data-theme="dark"] .ocr .spin{border-color:#35353c;border-top-color:#a9a399}
+html[data-theme="dark"] .quote-input{border-color:#2c2c32;background:#19191d}
+html[data-theme="dark"] .quote-input:focus{border-color:#4a4740}
+html[data-theme="dark"] .quote-input::placeholder{color:#6b665e}
+html[data-theme="dark"] .suggest-note{color:#8d877d}
+html[data-theme="dark"] .suggest-note .ai{background:#2a2a31;color:#b2ac9f}
+html[data-theme="dark"] .savebar{background:#131316;box-shadow:0 -16px 18px -10px #131316}
+html[data-theme="dark"] .primary{background:#ece5d2;color:#17160f;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+html[data-theme="dark"] .group{background:#17171b;border-color:#262630}
+html[data-theme="dark"] .group p.desc{color:#8f8a80}
+html[data-theme="dark"] .row label{color:#bcb6ab}
+html[data-theme="dark"] .switch{background:#34343b}
+html[data-theme="dark"] .switch.on{background:#ece5d2}
+html[data-theme="dark"] .switch.on::after{background:#17160f}
+html[data-theme="dark"] .sel,html[data-theme="dark"] .key-in{border-color:#2c2c32;background-color:#19191d}
+html[data-theme="dark"] .btn2{background:#19191d;border-color:#2c2c32;color:#c8c2b7}
+html[data-theme="dark"] .btn2:active{background:#202025}
+html[data-theme="dark"] .stat span{color:#8f8a80}
+html[data-theme="dark"] .tip{background:#141418;border-color:#2b2b31;color:#8f897f}
+html[data-theme="dark"] .toast{background:rgba(236,229,210,.96);color:#17160f;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+
 @media (min-width:520px){
   .sheet{border-radius:26px 26px 0 0}
 }
@@ -256,12 +346,23 @@ img{max-width:100%}
 <div class="wrap" id="view-home">
   <header class="hd">
     <h1 class="brand">My universe</h1>
+    <div class="hd-acts">
+    <button class="icon-btn theme" id="btnTheme" aria-label="다크 모드로 바꾸기" aria-pressed="false" title="다크 모드">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.6 14.7A8.7 8.7 0 0 1 9.3 3.4a8.7 8.7 0 1 0 11.3 11.3z"></path>
+      </svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4.1"></circle>
+        <path d="M12 2.7v2.1M12 19.2v2.1M4.4 4.4l1.5 1.5M18.1 18.1l1.5 1.5M2.7 12h2.1M19.2 12h2.1M4.4 19.6l1.5-1.5M18.1 5.9l1.5-1.5"></path>
+      </svg>
+    </button>
     <button class="icon-btn" id="btnSettings" aria-label="설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3.1"></circle>
         <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.09A1.7 1.7 0 0 0 10.11 3V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09A1.7 1.7 0 0 0 20.97 10.11H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"></path>
       </svg>
     </button>
+    </div>
   </header>
 
   <section class="today" id="todayCard" aria-label="오늘의 문장">
@@ -458,15 +559,16 @@ img{max-width:100%}
 
 /* ───────── constants ───────── */
 var CATS = {
-  self:   { label:"성장과 자기계발", emoji:"🌱", bg:"#e9f0dd", ink:"#3f5136" },
-  rel:    { label:"인간관계",       emoji:"🫂", bg:"#f3e7de", ink:"#5b4338" },
-  comfort:{ label:"위로와 마음",   emoji:"🌙", bg:"#eae6f3", ink:"#45405e" },
-  pos:    { label:"긍정과 확언",   emoji:"✨", bg:"#f5f0da", ink:"#5c5232" },
-  phil:   { label:"철학",           emoji:"🕊️", bg:"#efe4dc", ink:"#574038" }
+  self:   { label:"성장과 자기계발", emoji:"🌱", bg:"#e9f0dd", ink:"#3f5136", bgD:"#d9e4c6", inkD:"#2f3a26" },
+  rel:    { label:"인간관계",       emoji:"🫂", bg:"#f3e7de", ink:"#5b4338", bgD:"#ecd8ca", inkD:"#4a3025" },
+  comfort:{ label:"위로와 마음",   emoji:"🌙", bg:"#eae6f3", ink:"#45405e", bgD:"#ded6ef", inkD:"#332c4a" },
+  pos:    { label:"긍정과 확언",   emoji:"✨", bg:"#f5f0da", ink:"#5c5232", bgD:"#eee6c7", inkD:"#4a4022" },
+  phil:   { label:"철학",           emoji:"🕊️", bg:"#efe4dc", ink:"#574038", bgD:"#e9d7cb", inkD:"#4a332a" }
 };
 var CAT_ORDER = ["self","rel","comfort","pos","phil"];
 var SET_KEY = "mu.settings.v1";
 var SEED_KEY = "mu.seeded.v1";
+var THEME_KEY = "mu.theme.v1";
 
 var SAMPLES = [
   { cat:"pos", days:0, text:"나는 내가 원하는 삶을 이미 살고 있다고 믿는다. 우주는 언제나 내 편이다.", memo:"" },
@@ -507,6 +609,27 @@ function toast(msg){
   toastTimer=setTimeout(function(){ el.classList.remove("on"); },2200);
 }
 function haptic(ms){ if(navigator.vibrate) try{ navigator.vibrate(ms||8); }catch(e){} }
+
+/* ───────── theme ───────── */
+function isDark(){ return document.documentElement.getAttribute("data-theme")==="dark"; }
+function cBg(c){ return (isDark()&&c.bgD)?c.bgD:c.bg; }
+function updateThemeBtn(){
+  var b=$("#btnTheme"); if(!b) return;
+  var dark=isDark();
+  b.setAttribute("aria-label", dark?"라이트 모드로 바꾸기":"다크 모드로 바꾸기");
+  b.setAttribute("aria-pressed", dark?"true":"false");
+  b.setAttribute("title", dark?"라이트 모드":"다크 모드");
+}
+function applyTheme(t,persist){
+  var dark=(t==="dark");
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  var m=document.getElementById("themeColor");
+  if(m) m.setAttribute("content",dark?"#0b0b0c":"#ffffff");
+  if(persist){ try{ localStorage.setItem(THEME_KEY,dark?"dark":"light"); }catch(e){} }
+  updateThemeBtn();
+  renderHome();
+  renderList();
+}
 
 /* ───────── storage: IndexedDB ───────── */
 var db=null;
@@ -688,7 +811,7 @@ function renderHome(){
   var html="";
   CAT_ORDER.slice(0,4).forEach(function(k){
     var c=CATS[k];
-    html+='<button class="col-card" data-cat="'+k+'" style="background:'+c.bg+'">'+
+    html+='<button class="col-card" data-cat="'+k+'" style="background:'+cBg(c)+'">'+
       '<span class="emoji">'+c.emoji+'</span>'+
       '<span class="cname">'+esc(c.label)+'</span>'+
       '<span class="ccount">'+counts[k]+'개의 문장</span>'+
@@ -731,7 +854,7 @@ function matches(q){
 }
 function cardHtml(q){
   var c=CATS[q.cat]||CATS.phil;
-  var h='<button class="qcard" data-id="'+q.id+'" style="background:'+c.bg+'">';
+  var h='<button class="qcard" data-id="'+q.id+'" style="background:'+cBg(c)+'">';
   if(q.img) h+='<img class="thumb" src="'+q.img+'" alt="" loading="lazy">';
   h+='<div class="qt" style="font-size:'+(q.text.length>92?15:q.text.length>56?16:17)+'px">'+esc(q.text)+'</div>';
   h+='<div class="cl">'+esc(c.label)+(q.img?'<span class="cam">사진</span>':'')+'</div>';
@@ -1040,6 +1163,12 @@ function importBackup(file){
 /* ───────── events ───────── */
 function bind(){
   $("#btnSettings").addEventListener("click",function(){ syncSettingsUI(); openSheet("set"); });
+  $("#btnTheme").addEventListener("click",function(){
+    var next=isDark()?"light":"dark";
+    applyTheme(next,true);
+    haptic(10);
+    toast(next==="dark"?"다크 모드로 바꿨어요":"라이트 모드로 바꿨어요");
+  });
   $("#btnViewAll").addEventListener("click",function(){ showList("all"); });
   $("#btnBack").addEventListener("click",function(){ showHome(); });
 
@@ -1216,6 +1345,7 @@ function bind(){
 /* ───────── boot ───────── */
 function boot(){
   loadSettings();
+  applyTheme(document.documentElement.getAttribute("data-theme")||"light",false);
   bind();
   openDB().then(function(d){
     db=d;
