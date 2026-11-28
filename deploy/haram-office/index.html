@@ -81,8 +81,9 @@ main{padding:14px 16px 4px}
   box-shadow:0 2px 10px rgba(126,99,62,.05);
 }
 .card:last-child{margin-bottom:0}
-.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.card-hd h4{margin:0;font-size:14px;font-weight:800;letter-spacing:-.3px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.card-hd h4{margin:0;font-size:14px;font-weight:800;letter-spacing:-.3px;min-width:0;overflow-wrap:anywhere}
+.hd-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .card-hd .sub{font-size:10.5px;font-weight:700;color:var(--faint)}
 
 /* badges */
@@ -220,6 +221,10 @@ main{padding:14px 16px 4px}
 .acc-t b{font-weight:800;color:var(--green);font-size:10px;background:var(--green-bg);border:1px solid var(--green-line);border-radius:999px;padding:2px 6px;letter-spacing:-.2px}
 .acc-d{margin:3px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.55;letter-spacing:-.2px}
 .acc-flow{margin:1px 0 0;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.6;letter-spacing:-.2px;background:#fbf6ee;border:1px solid #f3e8d8;border-radius:10px;padding:8px 10px}
+.acc-ul{margin:5px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.acc-ul li{position:relative;padding-left:9px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.2px;overflow-wrap:anywhere;word-break:keep-all}
+.acc-ul li::before{content:"";position:absolute;left:1px;top:6px;width:3px;height:3px;border-radius:50%;background:#d3c0a3}
+.acc-ul b{color:var(--ink2);font-weight:800}
 
 /* ── bottom sheet ── */
 .sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
@@ -461,7 +466,7 @@ main{padding:14px 16px 4px}
 
       <div class="card core v">
         <div class="card-hd"><h4>굴러가는 방식</h4><span class="badge v">구조</span></div>
-        <p class="core-t"><b>본계정(@be__ourself)</b>으로 매니페스팅 숏폼 조회수·팔로워를 모으고, <b>뷰티 부계정(올영 내돈내산)</b> + <b>맛집 클립</b>으로 브랜드 협찬·체험단 수익을 내는 구조</p>
+        <p class="core-t"><b>본계정(@be__ourself)</b>으로 매니페스팅 숏폼을, <b>뷰티 부계정(@ourself__be)</b>으로 얼굴 없는 내돈내산 릴스를 쌓고, <b>맛집 클립</b>으로 브랜드 협찬·체험단 수익을 내는 구조</p>
       </div>
 
       <div class="card">
@@ -475,8 +480,14 @@ main{padding:14px 16px 4px}
       </div>
 
       <div class="card">
-        <div class="card-hd"><h4>뷰티 부계정</h4><span class="badge v">개설 예정</span></div>
-        <p class="step-d" style="margin:0">올리브영·웰니스 내돈내산 릴스로 포트폴리오를 쌓아 브랜드 협찬·유가 릴스 수주 목표.</p>
+        <div class="card-hd">
+          <h4>뷰티 부계정 @ourself__be</h4>
+          <span class="hd-right">
+            <a class="hd-link" href="https://www.instagram.com/ourself__be" target="_blank" rel="noopener">인스타 ↗</a>
+            <span class="badge g">개설 완료</span>
+          </span>
+        </div>
+        <p class="step-d" style="margin:0">얼굴 노출 없이 폰+거치대로 찍는 내돈내산·다이소·퍼컬 릴스 계정.</p>
       </div>
 
       <details class="acc" id="beautyGuide">
@@ -489,25 +500,39 @@ main{padding:14px 16px 4px}
           <div class="acc-i">
             <span class="acc-n">1</span>
             <div>
-              <div class="acc-t">1단계 <b>포트폴리오</b></div>
-              <p class="acc-d">올리브영·다이소에서 진짜 잘 쓰는 제품으로 내돈내산 릴스 3~5개를 먼저 올려요. 협찬을 기다리지 않고 '뷰티 리뷰어'라는 인상을 먼저 심는 단계예요.</p>
+              <div class="acc-t">1단계 <b>기반 세팅</b></div>
+              <ul class="acc-ul">
+                <li>소개란에 <b>퍼컬·컨셉 한 문장 + 비즈니스 이메일</b> 등록</li>
+                <li><b>#코덕맞팔</b> 검색해 맞팔 돌려 <b>팔로워 500명 이상</b> 먼저 확보</li>
+                <li><b>맥세이프 거치대</b> 준비 (쿠팡이 제일 저렴)</li>
+              </ul>
             </div>
           </div>
           <div class="acc-i">
             <span class="acc-n">2</span>
             <div>
-              <div class="acc-t">2단계 <b>후킹 카피</b></div>
-              <p class="acc-d">"이것만 3통 비움", "1만 원대 쟁여템"처럼 지갑 열리는 제목·자막을 붙여요. 같은 영상도 첫 3초 카피에 따라 저장·공유가 갈려요.</p>
+              <div class="acc-t">2단계 <b>초기 영상</b></div>
+              <ul class="acc-ul">
+                <li>얼굴 없이 <b>집에 있는 기초·색조·다이소템·퍼컬별 추천</b>으로 <b>1일 1영상</b></li>
+                <li>퍼컬별 립·팔레트·치크, 1만 원대 학생템, 다이소 꿀템 순서로</li>
+                <li>업로드 <b>평일 06시·18시 / 주말 11시·14시</b></li>
+                <li>편집은 <b>TTS 1.3~1.5배</b>, <b>2~3컷마다 전환효과</b>, 인기 급상승 음원</li>
+              </ul>
             </div>
           </div>
           <div class="acc-i">
             <span class="acc-n">3</span>
             <div>
-              <div class="acc-t">3단계 <b>협찬 전환</b></div>
-              <p class="acc-d">조회수 반응이 오면 프로필에 비즈니스 이메일을 등록하고, 브랜드·대행사에 먼저 제안해 협업을 받아요.</p>
-              <p class="acc-flow">내돈내산 3~5편 → 후킹 카피 → 반응 확인 → 비즈니스 메일 → 브랜드 협찬·유가 릴스</p>
+              <div class="acc-t">3단계 <b>조회수·확장</b></div>
+              <ul class="acc-ul">
+                <li>업로드 <b>1시간 내 댓글 답글</b> + 본계정 <b>스토리·리포스트</b> 지원</li>
+                <li>반응 약하면 <b>2시간 뒤 썸네일 교체</b>, 그래도 안 되면 <b>다음 날 재업로드</b></li>
+                <li><b>2개월 차부터 파우더룸·하우랩</b>으로 무가/유가 협업 신청</li>
+                <li>브랜드 답장은 템플릿으로 즉시 응답</li>
+              </ul>
             </div>
           </div>
+          <p class="acc-flow">기반 세팅 → 1일 1영상 → 댓글 답글·리포스트 → 썸네일 교체·재업로드 → 협업 신청</p>
         </div>
       </details>
 
@@ -515,7 +540,7 @@ main{padding:14px 16px 4px}
         <div class="card-hd"><h4>네이버 클립 · 인스타 클립</h4><span class="badge n">체험단용</span></div>
         <p class="step-d" style="margin:0">맛집 체험단용 숏폼. 19:00 체험단 선별 루틴과 연결돼요.</p>
       </div>
-      <p class="page-foot">본계정 세팅 완료 · 뷰티 부계정은 개설 후 릴스 3~5편부터 시작</p>
+      <p class="page-foot">본계정·뷰티 부계정 모두 개설 완료 · 첫 릴스 3~5편부터 시작</p>
     </section>
 
     <!-- ═══════════ 💡 해볼것 ═══════════ -->
