@@ -43,7 +43,8 @@ button{font:inherit;color:inherit}
   border-bottom:1px solid var(--line2);
 }
 .hd-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hd h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.7px}
+.hd-t{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto}
+.hd h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}
 .hd-sub{margin:5px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.2px}
 .live{
   flex:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
@@ -51,6 +52,16 @@ button{font:inherit;color:inherit}
   background:var(--green-bg);border:1px solid var(--green-line);border-radius:999px;padding:5px 10px;
 }
 .live i{width:6px;height:6px;border-radius:50%;background:#22b573}
+/* 헤더 제목 옆 바로가기 버튼 */
+.hd-link{
+  flex:none;display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:10.5px;font-weight:800;letter-spacing:-.25px;text-decoration:none;
+  border-radius:999px;padding:4px 9px;
+  color:var(--green);background:var(--green-bg);border:1px solid var(--green-line);
+}
+.hd-link.a{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}
+.hd-link[hidden]{display:none}
+.hd-link:active{transform:scale(.96)}
 
 /* ── panels ── */
 main{padding:14px 16px 4px}
@@ -147,12 +158,6 @@ main{padding:14px 16px 4px}
 .lr-n{flex:1;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:-.3px;line-height:1.4}
 .lr-n span{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
 
-/* ── cafe card ── */
-.cafe{background:linear-gradient(160deg,#fffef9,#fff8ec);border:1px solid #f2e3c9}
-.cafe-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.cafe-hd h4{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.45px;line-height:1.45;min-width:0}
-.cafe .loc{margin:6px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.2px}
-.btn-row{display:flex;gap:8px;margin-top:12px}
 .btn{
   flex:1;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
   text-decoration:none;font-size:12.5px;font-weight:800;letter-spacing:-.3px;
@@ -290,7 +295,10 @@ main{padding:14px 16px 4px}
 <div class="app">
   <header class="hd">
     <div class="hd-top">
-      <h1 id="hdTitle">통합 관제</h1>
+      <div class="hd-t">
+        <h1 id="hdTitle">통합 관제</h1>
+        <a class="hd-link" id="hdLink" href="https://blog.naver.com/whroql99" target="_blank" rel="noopener" hidden>열기 ↗</a>
+      </div>
       <span class="live"><i></i>가동 중</span>
     </div>
     <p class="hd-sub">조하람 님 비서실 · <span id="today">2026.11.28 (토)</span></p>
@@ -343,23 +351,27 @@ main{padding:14px 16px 4px}
       </div>
 
       <div class="card">
-        <div class="card-hd"><h4>오늘 현황 · 11/28</h4><span class="badge g">완료</span></div>
+        <div class="card-hd"><h4>오늘 현황 · 11/28</h4><span class="badge g">4건 완료</span></div>
         <div class="lst">
           <div class="lr"><span class="lr-ic">✅</span>
-            <div class="lr-n">K패스 환급금 조회<span>오전 임시저장 완료</span></div>
+            <div class="lr-n">K패스 환급금 조회<span>오전 회차 · 임시저장 완료</span></div>
           </div>
           <div class="lr"><span class="lr-ic">✅</span>
-            <div class="lr-n">광화문 미디어파사드<span>오전 임시저장 완료 · 11/30 마지막</span></div>
+            <div class="lr-n">광화문 미디어파사드<span>오전 회차 · 11/30 마지막</span></div>
+          </div>
+          <div class="lr"><span class="lr-ic">✅</span>
+            <div class="lr-n">노량진 24시간 카페·스터디카페 5곳<span>오후 17:00 회차 · 임시저장 완료</span></div>
+          </div>
+          <div class="lr"><span class="lr-ic">✅</span>
+            <div class="lr-n">연말정산 미리보기<span>오후 17:00 회차 · 12/18 마감</span></div>
           </div>
           <div class="lr"><span class="lr-ic">🤝</span>
             <div class="lr-n">서로이웃<span>26명 수락 · 20명 신청 완료</span></div>
           </div>
         </div>
-        <div class="btn-row">
-          <a class="btn primary" href="https://blog.naver.com/whroql99" target="_blank" rel="noopener">블로그 열기 ↗</a>
-        </div>
+        <div class="note">오전 2건 + 오후 2건 = <b>임시저장 4건 완료</b></div>
       </div>
-      <p class="page-foot">저녁 17:00 회차는 2건 더 임시저장돼요</p>
+      <p class="page-foot">발행은 확인 후에만</p>
     </section>
 
     <!-- ═══════════ 🥕 당근 ═══════════ -->
@@ -371,25 +383,23 @@ main{padding:14px 16px 4px}
         <p class="core-t">외부링크 없는 <b>생활꿀팁·고민글</b>을 올려 <b>동네생활 유입·댓글</b>로 <b>Lv.3</b>(5만 원 출금 조건)을 달성한 뒤, <b>[하루특가] 제휴 링크</b>와 카페 수익으로 연결하는 구조</p>
       </div>
 
-      <div class="card cafe">
-        <div class="cafe-hd">
-          <h4>💰생활비 절약 정보 🔥<br>| 백수 라이프</h4>
-          <span class="badge a">Lv.3 대기</span>
-        </div>
-        <p class="loc">서울 동작구 · cafe.daangn.com/ixb201</p>
-        <div class="btn-row">
-          <a class="btn primary" href="https://cafe.daangn.com/ixb201" target="_blank" rel="noopener">카페 바로가기 ↗</a>
+      <div class="card">
+        <div class="card-hd"><h4>하루 루틴</h4><span class="sub">게시는 확인 후에만</span></div>
+        <div class="rt">
+          <div class="rt-i"><span class="rt-t a">19:30</span><span class="rt-d">글 초안 전달 · 확인 후 게시</span></div>
+          <div class="rt-i"><span class="rt-t a">매일</span><span class="rt-d">댓글 답글 · 인증샷 1장</span></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-hd"><h4>현황</h4><span class="sub">11/28 기준</span></div>
+        <div class="card-hd"><h4>오늘 현황 · 11/28</h4><span class="badge a">Lv.3 대기</span></div>
         <div class="stats" style="margin-top:0">
           <div class="stat"><b>1일차</b><i>개설</i></div>
           <div class="stat"><b>11개</b><i>게시글</i></div>
           <div class="stat"><b>9,011원</b><i>저금통</i></div>
           <div class="stat"><b>Lv.3</b><i>목표 · 5만 원 출금</i></div>
         </div>
+        <div class="note"><b>💰생활비 절약 정보 🔥 | 백수 라이프</b><br>cafe.daangn.com/ixb201</div>
       </div>
 
       <details class="acc" id="daangnGuide">
@@ -433,9 +443,13 @@ main{padding:14px 16px 4px}
 
       <div class="card">
         <div class="card-hd"><h4>내 할 일</h4><span class="sub">당근 앱에서</span></div>
-        <div class="rt">
-          <div class="rt-i"><span class="rt-t a">매일</span><span class="rt-d">댓글 답글 · 인증샷 1장</span></div>
-          <div class="rt-i"><span class="rt-t a">19:30</span><span class="rt-d">초안 확인 후 게시</span></div>
+        <div class="lst">
+          <div class="lr"><span class="lr-ic">📢</span>
+            <div class="lr-n">이용 안내 공지<span>카페 상단 고정</span></div>
+          </div>
+          <div class="lr"><span class="lr-ic">🏅</span>
+            <div class="lr-n">미션/배지<span>Lv.2 조건 확인</span></div>
+          </div>
         </div>
       </div>
       <p class="page-foot">19:30 초안은 확인 후에만 게시돼요</p>
@@ -583,6 +597,10 @@ main{padding:14px 16px 4px}
 (function(){
   "use strict";
   var TITLES = {home:"통합 관제", blog:"📝 블로그", daangn:"🥕 당근", video:"🎬 영상·클립", ideas:"💡 해볼것"};
+  var TAB_LINKS = {
+    blog:   {label:"블로그 ↗", href:"https://blog.naver.com/whroql99", cls:""},
+    daangn: {label:"카페 ↗",   href:"https://cafe.daangn.com/ixb201",  cls:"a"}
+  };
 
   /* ── 오늘 날짜 ── */
   (function(){
@@ -610,6 +628,18 @@ main{padding:14px 16px 4px}
     panels.forEach(function(p){ p.classList.toggle('on', p.id === 'p-' + id); });
     var h = document.getElementById('hdTitle');
     if (h) h.textContent = TITLES[id] || '통합 관제';
+    var hdLink = document.getElementById('hdLink');
+    if (hdLink){
+      var L = TAB_LINKS[id];
+      if (L){
+        hdLink.setAttribute('href', L.href);
+        hdLink.textContent = L.label;
+        hdLink.className = 'hd-link' + (L.cls ? ' ' + L.cls : '');
+        hdLink.hidden = false;
+      } else {
+        hdLink.hidden = true;
+      }
+    }
     window.scrollTo({top:0, behavior:'smooth'});
     if (history.replaceState) history.replaceState(null, '', id === 'home' ? location.pathname + location.search : '#' + id);
   }
