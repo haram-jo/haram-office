@@ -51,7 +51,7 @@ img{max-width:100%}
 /* ── header ── */
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:calc(env(safe-area-inset-top,0px) + 24px) 0 18px}
-.brand{font-size:29px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.035em;line-height:1.2}
 .brand span{color:var(--ink)}
 .icon-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   color:var(--ink2);transition:background .15s ease,transform .12s ease}
@@ -62,10 +62,11 @@ img{max-width:100%}
 .today{background:var(--cream);border-radius:24px;padding:24px 22px 16px;cursor:pointer;
   transition:transform .16s ease,box-shadow .2s ease;box-shadow:0 1px 0 rgba(0,0,0,0)}
 .today:active{transform:scale(.992)}
-.today .qmark{font-family:var(--serif);font-size:52px;line-height:.48;color:#a89d86;height:30px;letter-spacing:-2px}
-.today .qtext{margin:12px 0 0;font-size:23px;line-height:1.45;font-weight:600;letter-spacing:-.025em;word-break:keep-all;color:#2a2721}
+.today .qmark{font-family:var(--serif);font-size:44px;line-height:.48;color:#a89d86;height:26px;letter-spacing:-2px}
+.today .qtext{margin:12px 0 0;font-size:16.5px;line-height:1.65;font-weight:600;letter-spacing:-.02em;word-break:keep-all;color:#2a2721}
 .today .qmeta{margin-top:16px;font-size:13.5px;color:#8c816c;letter-spacing:-.01em}
 .today .qfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.today .qmeta.hidden + .qfoot{margin-top:18px}
 .today .qacts{display:flex;align-items:center;gap:4px;margin-left:-8px}
 .act{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4c463a;transition:background .15s,transform .12s}
 .act:active{background:rgba(0,0,0,.05);transform:scale(.92)}
@@ -661,8 +662,9 @@ function renderHome(){
   var card=$("#todayCard");
   if(!q){
     $("#todayText").textContent="아직 담아 둔 문장이 없어요.";
-    $("#todayText").style.fontSize="19px";
+    $("#todayText").style.fontSize="16px";
     $("#todayMeta").textContent="+ 버튼을 눌러 첫 문장을 담아 보세요";
+    $("#todayMeta").classList.remove("hidden");
     $("#todayLike").style.display="none";
     $("#todayBookmark").style.display="none";
     $("#todayNext").style.display="none";
@@ -671,8 +673,9 @@ function renderHome(){
     $("#todayBookmark").style.display="";
     $("#todayNext").style.display="";
     $("#todayText").textContent=q.text;
-    fitText($("#todayText"),q.text,23,17);
-    $("#todayMeta").textContent=agoLabel(q.createdAt);
+    fitText($("#todayText"),q.text,16.5,14);
+    $("#todayMeta").textContent="";
+    $("#todayMeta").classList.add("hidden");
     $("#todayLike").classList.toggle("on",!!q.liked);
     $("#todayBookmark").classList.toggle("on",!!q.bookmarked);
   }
