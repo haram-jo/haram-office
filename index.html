@@ -167,6 +167,14 @@
   .group-label:first-child{margin-top:0}
   .group-label span{font-weight:700; color:var(--muted)}
 
+  .cnt-row{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 2px; border-bottom:1px dashed rgba(232,216,196,.9);
+  }
+  .cnt-row:last-child{border-bottom:0}
+  .cnt-row .when{font-size:12.5px; font-weight:700; color:var(--ink2); letter-spacing:-.2px}
+  .cnt-row .n{font-size:13px; font-weight:800; color:var(--green); white-space:nowrap}
+
   .tag{
     display:inline-block; font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:999px;
     background:#f3ebdf; color:#8a6a4b; margin-left:5px; vertical-align:1px;
@@ -361,12 +369,9 @@
       <div class="card" style="background:linear-gradient(135deg,#fff8ef,#fffdf9); border-color:#f0d9bd">
         <div class="card-hd" style="margin-bottom:6px">
           <h2>⏰ 다가오는 마감</h2>
-          <span class="badge a">3건</span>
+          <span class="badge a">2건</span>
         </div>
         <div class="rows">
-          <div class="row wait"><span class="bullet"></span><div class="body">
-            <div class="t">11/29(일) · 문래 YDP 리빙아트페어 종료</div>
-          </div></div>
           <div class="row wait"><span class="bullet"></span><div class="body">
             <div class="t">11/30(월) · 회사 청년 소득세 감면 신청</div>
           </div></div>
@@ -381,14 +386,10 @@
       <!-- 블로그 -->
       <div class="card">
         <div class="card-hd">
-          <div>
-            <h2>📝 블로그</h2>
-            <p>하루 4건 · 틈새 키워드</p>
-          </div>
-          <span class="badge g">4건 완료</span>
+          <h2>📝 블로그</h2>
+          <span class="badge g">4건</span>
         </div>
 
-        <div class="group-label">11/27 오전 <span>· 2건</span></div>
         <div class="rows">
           <div class="row done"><span class="bullet"></span><div class="body">
             <div class="t">본인부담상한액 초과금 조회<span class="tag done">발행 완료</span></div>
@@ -396,20 +397,12 @@
           <div class="row wait"><span class="bullet"></span><div class="body">
             <div class="t">마곡위시빌리지 2026<span class="tag wait">임시저장</span></div>
           </div></div>
-        </div>
-
-        <div class="group-label">11/27 오후 <span>· 2건</span></div>
-        <div class="rows">
           <div class="row wait"><span class="bullet"></span><div class="body">
             <div class="t">문래 YDP 리빙아트페어<span class="tag wait">임시저장</span></div>
           </div></div>
           <div class="row wait"><span class="bullet"></span><div class="body">
             <div class="t">노량진역 무인민원발급기<span class="tag wait">임시저장</span></div>
           </div></div>
-        </div>
-
-        <div class="group-label">소통</div>
-        <div class="rows">
           <div class="row done"><span class="bullet"></span><div class="body">
             <div class="t">서로이웃 20명 신청<span class="tag done">완료</span></div>
           </div></div>
@@ -424,68 +417,18 @@
       <!-- 설문 -->
       <div class="card">
         <div class="card-hd">
-          <div>
-            <h2>🎁 설문·퀴즈 대리 응모</h2>
-          </div>
-          <span class="badge g">14건 완료</span>
+          <h2>🎁 설문·퀴즈 대리 응모</h2>
+          <span class="badge g">총 14건 완료</span>
         </div>
 
-        <div class="group-label">11/28 오전 <span>· 5건</span></div>
-        <div class="rows">
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">한국중소벤처기업유통원 인지도 설문조사</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">영상물등급위원회 누리집 만족도 조사</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">서울시농수산식품공사 유통정보 만족도 조사</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">보건복지부 복지급여 정책브랜드 공모</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">국립중앙도서관 누리집 만족도 조사</div>
-          </div></div>
-        </div>
+        <div class="cnt-row"><span class="when">11/28 오전</span><span class="n">5건 완료</span></div>
+        <div class="cnt-row"><span class="when">11/27</span><span class="n">9건 완료</span></div>
 
-        <div class="group-label">11/27 <span>· 9건</span></div>
-        <div class="rows">
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">용산 자치이음 페스타 우승팀 맞히기</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">제주관광빅데이터 2차 만족도 조사</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">스포츠토토 소셜미디어 만족도 조사</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">문화셈터·국가승인통계 만족도 조사</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">건강모아</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">한의학연구원</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">건설기술연구원</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">산림청 I LOVE WOOD</div>
-          </div></div>
-          <div class="row done"><span class="bullet"></span><div class="body">
-            <div class="t">식약처 튼튼먹거리</div>
-          </div></div>
-        </div>
-
-        <div class="group-label" style="margin-top:12px">하람님이 직접 하는 2건</div>
+        <div class="group-label" style="margin-top:12px">직접 2건 <span>· 서명·로봇 확인</span></div>
         <div class="links">
           <a class="lnk" href="https://seolmoon.com/?6571A" target="_blank" rel="noopener">대한민국 구석구석 ↗</a>
           <a class="lnk" href="https://moaform.com/q/law2026" target="_blank" rel="noopener">법제처 설문 ↗</a>
         </div>
-        <div class="note">구석구석·법제처는 서명·로봇 확인이 있어 직접 하셔야 해요.</div>
       </div>
 
       <!-- 체험단 -->
