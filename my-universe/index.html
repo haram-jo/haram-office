@@ -288,7 +288,6 @@ img{max-width:100%}
   </div>
   <div class="cols" id="cols"></div>
 
-  <p class="note">마음에 남은 한 줄을 담아 두는 서랍</p>
 </div>
 
 <div class="wrap hidden" id="view-list">
@@ -1068,6 +1067,7 @@ function bind(){
 
   $("#searchInput").addEventListener("input",function(){
     query=this.value.trim();
+    if(query && filter!=="all" && filter!=="bm") filter="all";
     $("#searchBox").classList.toggle("has",!!this.value);
     renderList();
   });
