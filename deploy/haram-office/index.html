@@ -85,6 +85,7 @@ main{padding:14px 16px 4px}
 .card-hd h4{margin:0;font-size:14px;font-weight:800;letter-spacing:-.3px;min-width:0;overflow-wrap:anywhere}
 .hd-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .card-hd .sub{font-size:10.5px;font-weight:700;color:var(--faint)}
+.card-hd:last-child{margin-bottom:0}
 
 /* badges */
 .badge{
@@ -125,12 +126,7 @@ main{padding:14px 16px 4px}
 .home-grid .ch-top{margin-bottom:14px}
 .home-grid .ch-em{font-size:29px}
 .home-grid .ch-n{font-size:15.5px}
-.home-grid .ch-d{margin-top:4px;font-size:11px}
-.home-grid .ch-wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:13px;padding:17px 17px 16px}
-.home-grid .ch-wide .ch-em{font-size:26px}
-.home-grid .ch-wide .ch-body{display:flex;flex-direction:column;gap:3px;min-width:0;margin-right:auto}
-.home-grid .ch-wide .ch-n{font-size:15px}
-.home-grid .ch-wide .ch-d{margin-top:0}
+.home-grid .ch-d{margin-top:4px;font-size:11px;line-height:1.55;min-height:3.2em}
 
 /* ── core structure card (굴러가는 방식) ── */
 .core{background:linear-gradient(160deg,#ffffff,#f4faf7);border-color:var(--green-line)}
@@ -343,20 +339,12 @@ main{padding:14px 16px 4px}
         <button class="ch" type="button" data-goto="video">
           <span class="ch-top"><span class="ch-em">🎬</span><span class="badge">세팅 완료</span></span>
           <span class="ch-n">유튜브·인스타</span>
-          <span class="ch-d">본계정 @be__ourself</span>
+          <span class="ch-d">본계 @be__ourself<br>뷰티 @ourself__be</span>
         </button>
         <button class="ch" type="button" data-goto="video">
           <span class="ch-top"><span class="ch-em">🍽️</span><span class="badge n">체험단용</span></span>
           <span class="ch-n">클립</span>
           <span class="ch-d">네이버·인스타 숏폼</span>
-        </button>
-        <button class="ch ch-wide" type="button" data-goto="video">
-          <span class="ch-em">💄</span>
-          <span class="ch-body">
-            <span class="ch-n">뷰티 인스타</span>
-            <span class="ch-d">@ourself__be · 내돈내산 릴스</span>
-          </span>
-          <span class="badge g">개설 완료</span>
         </button>
       </div>
     </section>
@@ -501,7 +489,6 @@ main{padding:14px 16px 4px}
             <span class="badge g">세팅 완료</span>
           </span>
         </div>
-        <p class="loc" style="margin:0;font-size:12px;font-weight:600;color:var(--muted)">유튜브 · 인스타그램</p>
         <div class="chips">
           <span class="chip on">매니페스팅 · 긍정 에너지</span>
           <span class="chip">영어 바이오 확정</span>
@@ -516,7 +503,6 @@ main{padding:14px 16px 4px}
             <span class="badge g">개설 완료</span>
           </span>
         </div>
-        <p class="step-d" style="margin:0">얼굴 노출 없이 폰+거치대로 찍는 내돈내산·다이소·퍼컬 릴스 계정.</p>
       </div>
 
       <details class="acc" id="beautyGuide">
@@ -567,7 +553,6 @@ main{padding:14px 16px 4px}
 
       <div class="card">
         <div class="card-hd"><h4>네이버 클립 · 인스타 클립</h4><span class="badge n">체험단용</span></div>
-        <p class="step-d" style="margin:0">맛집 체험단용 숏폼. 19:00 체험단 선별 루틴과 연결돼요.</p>
         <div class="acct-links">
           <a class="acct-link" href="https://www.instagram.com/luck_syndro1" target="_blank" rel="noopener">인스타 @luck_syndro1 <i>↗</i></a>
           <a class="acct-link nv" href="https://clip.naver.com/@univeresee?tab=all&amp;filter=all" target="_blank" rel="noopener">네이버 클립 @univeresee <i>↗</i></a>
