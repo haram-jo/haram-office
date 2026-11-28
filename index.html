@@ -86,27 +86,11 @@ main{padding:14px 16px 4px}
 .badge.v{background:var(--violet-bg);color:var(--violet);border-color:var(--violet-line)}
 .badge.n{background:#f6efe4;color:#8a7660;border-color:#eee0cb}
 
-/* ── hero ── */
-.hero{
-  background:linear-gradient(150deg,#fffdf8 0%,#fff7e9 62%,#fdf3e2 100%);
-  border:1px solid #f2e2c6; border-radius:20px; padding:16px;
-  margin-bottom:11px; box-shadow:0 4px 16px rgba(150,116,66,.08);
-}
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.hero-lbl{font-size:11.5px;font-weight:700;color:#96805f;letter-spacing:-.2px}
-.hero-num{margin-top:2px;font-size:34px;font-weight:800;letter-spacing:-1.4px;line-height:1.15}
-.hero-num small{font-size:18px;font-weight:800;margin-left:2px;letter-spacing:-.6px}
-.hero-cap{margin:5px 0 0;font-size:10.5px;font-weight:700;color:var(--faint)}
+/* ── stats ── */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
 .stat{background:rgba(255,255,255,.86);border:1px solid #f0e4d1;border-radius:13px;padding:9px 11px}
 .stat b{display:block;font-size:16px;font-weight:800;letter-spacing:-.5px;line-height:1.25}
 .stat i{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px;letter-spacing:-.2px}
-.next-chip{
-  display:inline-flex;align-items:center;gap:5px;margin-top:11px;
-  font-size:11px;font-weight:800;color:#8a6a3d;
-  background:#fff;border:1px solid #f0e0c4;border-radius:999px;padding:5px 10px;
-}
-
 /* ── channel grid ── */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .ch{
@@ -122,24 +106,14 @@ main{padding:14px 16px 4px}
 .ch-n{font-size:13.5px;font-weight:800;letter-spacing:-.35px}
 .ch-d{margin-top:2px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.4;letter-spacing:-.2px}
 
-/* ── routine list ── */
-.rt{padding:6px 15px}
-.rt-row{
-  display:flex;align-items:center;gap:9px;
-  padding:9px 0; border-bottom:1px solid var(--line2);
-}
-.rt-row:last-child{border-bottom:0}
-.rt-t{
-  flex:none;width:42px;font-size:12px;font-weight:800;color:#8a6a3d;
-  font-variant-numeric:tabular-nums;letter-spacing:-.2px;
-}
-.rt-i{flex:none;width:18px;text-align:center;font-size:13px;line-height:1}
-.rt-n{
-  flex:1;min-width:0;font-size:13px;font-weight:700;letter-spacing:-.3px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.rt-row.next{background:#fffbf2;border-radius:11px;box-shadow:inset 0 0 0 1px #f2e3c9}
-.rt-row.next .rt-n{color:#7a5a2a}
+/* home: 채널별 현황만 */
+#p-home .sec{margin:10px 2px 14px}
+.home-grid{gap:11px}
+.home-grid .ch{padding:20px 15px 18px;border-radius:18px;min-height:150px;justify-content:center}
+.home-grid .ch-top{margin-bottom:14px}
+.home-grid .ch-em{font-size:29px}
+.home-grid .ch-n{font-size:15.5px}
+.home-grid .ch-d{margin-top:4px;font-size:11px}
 
 /* ── steps ── */
 .steps{display:flex;flex-direction:column;gap:10px}
@@ -239,25 +213,8 @@ main{padding:14px 16px 4px}
   <main>
     <!-- ═══════════ 🎛️ 관제 ═══════════ -->
     <section class="panel on" id="p-home">
-      <div class="hero">
-        <div class="hero-top">
-          <div>
-            <div class="hero-lbl">🥕 당근 카페 저금통</div>
-            <div class="hero-num">9,011<small>원</small></div>
-          </div>
-          <span class="badge a">Lv.3 대기</span>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>4개</b><i>운영 중 파이프라인</i></div>
-          <div class="stat"><b>5건</b><i>오늘 완료 루틴</i></div>
-          <div class="stat"><b>21건</b><i>오늘 설문 응모</i></div>
-          <div class="stat"><b>2건</b><i>오늘 블로그 임시저장</i></div>
-        </div>
-        <div class="next-chip" id="nextChip">⏰ 다음 · 17:00 블로그 임시저장</div>
-      </div>
-
       <div class="sec"><h3>채널별 현황</h3><span>탭하면 바로 이동</span></div>
-      <div class="grid2">
+      <div class="grid2 home-grid">
         <button class="ch" type="button" data-goto="blog">
           <span class="ch-top"><span class="ch-em">📝</span><span class="badge g">가동 중</span></span>
           <span class="ch-n">블로그</span>
@@ -279,47 +236,6 @@ main{padding:14px 16px 4px}
           <span class="ch-d">네이버·인스타 숏폼</span>
         </button>
       </div>
-
-      <div class="sec"><h3>오늘 루틴 시간표</h3><span>평일·매일 구분</span></div>
-      <div class="card rt">
-        <div class="rt-row" data-time="06:00" data-label="블로그 임시저장">
-          <span class="rt-t">06:00</span><span class="rt-i">📝</span>
-          <span class="rt-n">블로그 임시저장</span><span class="badge g">완료</span>
-        </div>
-        <div class="rt-row" data-time="07:20" data-label="긍정확언">
-          <span class="rt-t">07:20</span><span class="rt-i">✨</span>
-          <span class="rt-n">긍정확언</span><span class="badge g">완료</span>
-        </div>
-        <div class="rt-row" data-time="09:30" data-label="임대주택">
-          <span class="rt-t">09:30</span><span class="rt-i">🏠</span>
-          <span class="rt-n">임대주택</span><span class="badge g">완료</span>
-        </div>
-        <div class="rt-row" data-time="10:00" data-label="서로이웃·설문">
-          <span class="rt-t">10:00</span><span class="rt-i">🤝</span>
-          <span class="rt-n">서로이웃·설문</span><span class="badge g">완료</span>
-        </div>
-        <div class="rt-row" data-time="13:20" data-label="평일 성경말씀" data-weekday="1">
-          <span class="rt-t">13:20</span><span class="rt-i">📖</span>
-          <span class="rt-n">평일 성경말씀</span><span class="badge n">평일만</span>
-        </div>
-        <div class="rt-row" data-time="14:00" data-label="설문">
-          <span class="rt-t">14:00</span><span class="rt-i">🎁</span>
-          <span class="rt-n">설문</span><span class="badge g">완료</span>
-        </div>
-        <div class="rt-row" data-time="17:00" data-label="블로그 임시저장">
-          <span class="rt-t">17:00</span><span class="rt-i">📝</span>
-          <span class="rt-n">블로그 임시저장</span><span class="badge a">예정</span>
-        </div>
-        <div class="rt-row" data-time="19:00" data-label="체험단 선별">
-          <span class="rt-t">19:00</span><span class="rt-i">🔎</span>
-          <span class="rt-n">체험단 선별</span><span class="badge a">예정</span>
-        </div>
-        <div class="rt-row" data-time="19:30" data-label="당근카페 초안">
-          <span class="rt-t">19:30</span><span class="rt-i">🥕</span>
-          <span class="rt-n">당근카페 초안</span><span class="badge a">예정</span>
-        </div>
-      </div>
-      <p class="page-foot">11/28 기준 · 매일 새로 채워져요</p>
     </section>
 
     <!-- ═══════════ 📝 블로그 ═══════════ -->
@@ -570,34 +486,6 @@ main{padding:14px 16px 4px}
   Array.prototype.slice.call(document.querySelectorAll('[data-goto]')).forEach(function(el){
     el.addEventListener('click', function(){ go(el.getAttribute('data-goto')); });
   });
-
-  /* ── 다음 루틴 표시 (시각 기준) ── */
-  (function(){
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.rt-row'));
-    if (!rows.length) return;
-    var now = new Date();
-    var nowMin = now.getHours() * 60 + now.getMinutes();
-    var wd = now.getDay();                    // 0=일 … 6=토
-    var isWeekday = wd >= 1 && wd <= 5;
-    var next = null;
-
-    rows.forEach(function(r){
-      r.classList.remove('next');
-      if (r.getAttribute('data-weekday') === '1' && !isWeekday) return;
-      var hm = (r.getAttribute('data-time') || '').split(':');
-      if (hm.length !== 2) return;
-      var m = parseInt(hm[0], 10) * 60 + parseInt(hm[1], 10);
-      if (m > nowMin && (!next || m < next.m)) next = {row:r, m:m, label:r.getAttribute('data-label'), time:r.getAttribute('data-time')};
-    });
-
-    var chip = document.getElementById('nextChip');
-    if (next){
-      next.row.classList.add('next');
-      if (chip) chip.textContent = '⏰ 다음 · ' + next.time + ' ' + next.label;
-    } else if (chip){
-      chip.textContent = '🌙 오늘 루틴 끝 · 내일 06:00 블로그 임시저장';
-    }
-  })();
 
   /* ── 해시로 열기 ── */
   var hash = (location.hash || '').replace('#','');
