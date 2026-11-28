@@ -183,6 +183,13 @@ html[data-theme="dark"] .icon-btn.theme .i-sun{display:block}
 .detail-text{font-size:21px;line-height:1.55;font-weight:600;letter-spacing:-.03em;color:#26231d;word-break:keep-all;margin:8px 0 0}
 .detail-meta{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:#968d7e}
 .detail-meta .dot{width:3px;height:3px;border-radius:50%;background:#ccc4b6}
+.edit-pill{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12.5px;color:#6f6759;
+  background:#f4f2ed;border-radius:999px;padding:6px 11px;letter-spacing:-.01em;transition:background .15s}
+.edit-pill:active{background:#e9e4da}
+.edit-area{margin-top:10px}
+.edit-btns{display:flex;gap:8px;margin-top:10px}
+.edit-btns .btn2{flex:1;height:44px}
+.edit-btns .primary{flex:1;height:44px;border-radius:12px;margin-top:0;font-size:14.5px;box-shadow:none}
 .field-label{display:block;font-size:12.5px;font-weight:600;color:#8b8377;letter-spacing:-.01em;margin:22px 0 8px}
 .memo{width:100%;min-height:84px;border:1.5px solid #ece7dc;background:#fcfbf8;border-radius:14px;
   padding:12px 14px;font-size:14.5px;line-height:1.6;resize:vertical;outline:none;transition:border-color .15s}
@@ -302,6 +309,9 @@ html[data-theme="dark"] .detail-img{background:#1a1a1e}
 html[data-theme="dark"] .detail-text{color:#f3efe7}
 html[data-theme="dark"] .detail-meta{color:#8e8980}
 html[data-theme="dark"] .detail-meta .dot{background:#4c4842}
+html[data-theme="dark"] .edit-pill{background:#1f1f24;color:#c8c2b7}
+html[data-theme="dark"] .edit-pill:active{background:#2a2a30}
+html[data-theme="dark"] .primary:disabled{background:#2b2b31;color:#6f6a62;box-shadow:none}
 html[data-theme="dark"] .field-label{color:#8f8a80}
 html[data-theme="dark"] .memo{border-color:#2c2c32;background:#19191d}
 html[data-theme="dark"] .memo:focus{border-color:#4a4740;background:#1e1e23}
@@ -430,8 +440,16 @@ html[data-theme="dark"] .toast{background:rgba(236,229,210,.96);color:#17160f;bo
   </div>
   <img class="detail-img hidden" id="dImg" alt="저장한 문장 캡처">
   <p class="detail-text" id="dText"></p>
+  <div class="edit-area hidden" id="dEditArea">
+    <textarea class="quote-input" id="dEditText" maxlength="1200" placeholder="문장을 고쳐 주세요"></textarea>
+    <div class="edit-btns">
+      <button class="btn2" id="dEditCancel">취소</button>
+      <button class="primary" id="dEditSave">저장</button>
+    </div>
+  </div>
   <div class="detail-meta">
     <span id="dDate"></span><span class="dot"></span><span id="dCat"></span>
+    <button class="edit-pill" id="dEdit">✏️ 수정</button>
   </div>
 
   <label class="field-label" for="dMemo">내 메모</label>
@@ -904,6 +922,7 @@ function openSheet(name){
 function closeSheet(name){
   var map={detail:["#sheetDetail","#ovDetail"],add:["#sheetAdd","#ovAdd"],set:["#sheetSet","#ovSet"]};
   var m=map[name];
+  if(name==="detail") setEditMode(false);
   $(m[1]).classList.remove("on");
   $(m[0]).classList.remove("on");
   document.body.style.overflow="";
@@ -928,6 +947,8 @@ function openDetail(id){
   else { img.removeAttribute("src"); img.classList.add("hidden"); }
   $("#dText").textContent=q.text;
   fitText($("#dText"),q.text,21,16);
+  $("#dEditText").value=q.text;
+  setEditMode(false);
   $("#dDate").textContent=dateLabel(q.createdAt);
   $("#dCat").textContent=(CATS[q.cat]?CATS[q.cat].label:"");
   $("#dMemo").value=q.memo||"";
@@ -936,6 +957,34 @@ function openDetail(id){
   $("#dBookmark").classList.toggle("on",!!q.bookmarked);
   renderDetailCats(q);
   openSheet("detail");
+}
+/* 문장 본문 수정 */
+function setEditMode(on){
+  var ta=$("#dEditText");
+  if(!ta) return;
+  $("#dText").classList.toggle("hidden",!!on);
+  $("#dEditArea").classList.toggle("hidden",!on);
+  $("#dEdit").classList.toggle("hidden",!!on);
+  if(on){
+    var q=quotes.filter(function(x){ return x.id===detailId; })[0];
+    ta.value=q?q.text:"";
+    try{ ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); }catch(e){}
+  }
+}
+function saveEdit(){
+  if(!detailId) return;
+  var v=$("#dEditText").value.trim();
+  if(!v){ toast("문장을 적어 주세요"); return; }
+  var q=quotes.filter(function(x){ return x.id===detailId; })[0];
+  if(!q) return;
+  if(v!==q.text){
+    updateQuote(detailId,{text:v});
+    $("#dText").textContent=v;
+    fitText($("#dText"),v,21,16);
+    toast("문장을 고쳤어요");
+    haptic(12);
+  }
+  setEditMode(false);
 }
 function updateQuote(id, patch){
   var q=quotes.filter(function(x){ return x.id===id; })[0];
@@ -1232,6 +1281,12 @@ function bind(){
   $("#ovSet").addEventListener("click",function(){ closeSheet("set"); });
 
   /* detail */
+  $("#dEdit").addEventListener("click",function(){ setEditMode(true); });
+  $("#dEditCancel").addEventListener("click",function(){ setEditMode(false); });
+  $("#dEditSave").addEventListener("click",saveEdit);
+  $("#dEditText").addEventListener("keydown",function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){ e.preventDefault(); saveEdit(); }
+  });
   $("#dCats").addEventListener("click",function(e){
     var b=e.target.closest("[data-cat]");
     if(!b||!detailId) return;
