@@ -115,17 +115,28 @@ main{padding:14px 16px 4px}
 .home-grid .ch-n{font-size:15.5px}
 .home-grid .ch-d{margin-top:4px;font-size:11px}
 
-/* ── steps ── */
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{display:flex;gap:10px;align-items:flex-start}
-.step-n{
-  flex:none;width:22px;height:22px;border-radius:8px;margin-top:1px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:800;color:var(--green);background:var(--green-bg);border:1px solid var(--green-line);
+/* ── core structure card (굴러가는 방식) ── */
+.core{background:linear-gradient(160deg,#ffffff,#f4faf7);border-color:var(--green-line)}
+.core .card-hd{margin-bottom:7px}
+.core-t{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.62;letter-spacing:-.35px;word-break:keep-all;overflow-wrap:break-word}
+.core-t b{font-weight:800;color:var(--green)}
+.core.a{background:linear-gradient(160deg,#fffef9,#fff8ec);border-color:#f2e3c9}
+.core.a .core-t b{color:var(--amber)}
+.core.v{background:linear-gradient(160deg,#ffffff,#f7f4ff);border-color:var(--violet-line)}
+.core.v .core-t b{color:var(--violet)}
+
+/* ── routine rows ── */
+.rt{display:flex;flex-direction:column;gap:8px}
+.rt-i{display:flex;align-items:center;gap:8px;min-width:0}
+.rt-t{
+  flex:none;font-size:10.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
+  border-radius:8px;padding:4px 8px;
+  color:var(--green);background:var(--green-bg);border:1px solid var(--green-line);
 }
-.step-b{flex:1;min-width:0}
-.step-t{font-size:13px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.step-t em{font-style:normal;font-size:10px;font-weight:800;color:var(--green);background:var(--green-bg);border-radius:999px;padding:2px 7px}
+.rt-t.a{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}
+.rt-d{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.25px;line-height:1.45;word-break:keep-all}
+
+/* ── steps ── */
 .step-d{margin:3px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.2px}
 
 /* ── list rows (내역) ── */
@@ -317,30 +328,17 @@ main{padding:14px 16px 4px}
     <section class="panel" id="p-blog">
       <p class="pt-sub">매일 임시저장 4건 · 서로이웃 · 체험단 선별</p>
 
+      <div class="card core">
+        <div class="card-hd"><h4>굴러가는 방식</h4><span class="badge g">구조</span></div>
+        <p class="core-t">매일 <b>틈새 키워드 글 4건</b>(임시저장)과 <b>서로이웃 20명</b> 소통으로 검색 유입·블로그 지수를 키우고, <b>애드포스트 + 체험단</b>으로 수익화하는 구조</p>
+      </div>
+
       <div class="card">
-        <div class="card-hd"><h4>굴러가는 방식</h4><span class="sub">발행은 확인 후에만</span></div>
-        <div class="steps">
-          <div class="step">
-            <span class="step-n">1</span>
-            <div class="step-b">
-              <div class="step-t">06:00 · 17:00 임시저장 <em>2건씩</em></div>
-              <p class="step-d">틈새 키워드로 2건씩 임시저장. 발행은 하람님 확인 후, AI 문구는 넣지 않아요.</p>
-            </div>
-          </div>
-          <div class="step">
-            <span class="step-n">2</span>
-            <div class="step-b">
-              <div class="step-t">10:00 서로이웃 <em>20명</em></div>
-              <p class="step-d">개인 블로거 중심으로 20명 신청. 업체 계정은 거절해요.</p>
-            </div>
-          </div>
-          <div class="step">
-            <span class="step-n">3</span>
-            <div class="step-b">
-              <div class="step-t">19:00 체험단 선별 <em>노량진·마곡</em></div>
-              <p class="step-d">조건 맞는 곳만 골라 알려 드려요. 술집·주류는 제외.</p>
-            </div>
-          </div>
+        <div class="card-hd"><h4>하루 루틴</h4><span class="sub">발행은 확인 후에만</span></div>
+        <div class="rt">
+          <div class="rt-i"><span class="rt-t">06:00 · 17:00</span><span class="rt-d">틈새 키워드 임시저장 각 2건</span></div>
+          <div class="rt-i"><span class="rt-t">10:00</span><span class="rt-d">서로이웃 20명 소통</span></div>
+          <div class="rt-i"><span class="rt-t">19:00</span><span class="rt-d">체험단 선별</span></div>
         </div>
       </div>
 
@@ -367,6 +365,11 @@ main{padding:14px 16px 4px}
     <!-- ═══════════ 🥕 당근 ═══════════ -->
     <section class="panel" id="p-daangn">
       <p class="pt-sub">동작구 생활비 절약 카페 · 개설 1일차</p>
+
+      <div class="card core a">
+        <div class="card-hd"><h4>굴러가는 방식</h4><span class="badge a">구조</span></div>
+        <p class="core-t">외부링크 없는 <b>생활꿀팁·고민글</b>을 올려 <b>동네생활 유입·댓글</b>로 <b>Lv.3</b>(5만 원 출금 조건)을 달성한 뒤, <b>[하루특가] 제휴 링크</b>와 카페 수익으로 연결하는 구조</p>
+      </div>
 
       <div class="card cafe">
         <div class="cafe-hd">
@@ -429,38 +432,11 @@ main{padding:14px 16px 4px}
       </details>
 
       <div class="card">
-        <div class="card-hd"><h4>굴러가는 방식</h4></div>
-        <div class="steps">
-          <div class="step">
-            <span class="step-n">1</span>
-            <div class="step-b">
-              <div class="step-t">외부링크 0개 <em>원칙</em></div>
-              <p class="step-d">링크 없이 정보성 글과 댓글유발 글만 쌓아요.</p>
-            </div>
-          </div>
-          <div class="step">
-            <span class="step-n">2</span>
-            <div class="step-b">
-              <div class="step-t">매일 19:30 <em>초안 전달</em></div>
-              <p class="step-d">초안 보내 드리고 → 확인 후 게시해요.</p>
-            </div>
-          </div>
-          <div class="step">
-            <span class="step-n">3</span>
-            <div class="step-b">
-              <div class="step-t">앱에서 <em>하람님 몫</em></div>
-              <p class="step-d">댓글 답글 &amp; 일상사진 1장 올리기.</p>
-            </div>
-          </div>
-          <div class="step">
-            <span class="step-n">4</span>
-            <div class="step-b">
-              <div class="step-t">📢 이용 안내 <em>상단 고정</em></div>
-              <p class="step-d">공지 고정은 당근 앱에서 처리해요.</p>
-            </div>
-          </div>
+        <div class="card-hd"><h4>내 할 일</h4><span class="sub">당근 앱에서</span></div>
+        <div class="rt">
+          <div class="rt-i"><span class="rt-t a">매일</span><span class="rt-d">댓글 답글 · 인증샷 1장</span></div>
+          <div class="rt-i"><span class="rt-t a">19:30</span><span class="rt-d">초안 확인 후 게시</span></div>
         </div>
-        <div class="note"><b>수익화 조건</b> · Lv.3 달성과 5만 원 이상 출금이 맞춰지면 그때 특가 글에 제휴 링크를 붙여요.</div>
       </div>
       <p class="page-foot">19:30 초안은 확인 후에만 게시돼요</p>
     </section>
@@ -468,6 +444,11 @@ main{padding:14px 16px 4px}
     <!-- ═══════════ 🎬 영상·클립 ═══════════ -->
     <section class="panel" id="p-video">
       <p class="pt-sub">유튜브·인스타 · 네이버 클립</p>
+
+      <div class="card core v">
+        <div class="card-hd"><h4>굴러가는 방식</h4><span class="badge v">구조</span></div>
+        <p class="core-t"><b>본계정(@be__ourself)</b>과 <b>자연 부계(예정)</b>로 매니페스팅 숏폼 조회수·팔로워를 모으고, <b>네이버·인스타 맛집 클립</b>으로 체험단·협찬을 돌리는 구조</p>
+      </div>
 
       <div class="card">
         <div class="card-hd"><h4>본계정 @be__ourself</h4><span class="badge g">세팅 완료</span></div>
