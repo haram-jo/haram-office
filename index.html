@@ -126,6 +126,11 @@ main{padding:14px 16px 4px}
 .home-grid .ch-em{font-size:29px}
 .home-grid .ch-n{font-size:15.5px}
 .home-grid .ch-d{margin-top:4px;font-size:11px}
+.home-grid .ch-wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:13px;padding:17px 17px 16px}
+.home-grid .ch-wide .ch-em{font-size:26px}
+.home-grid .ch-wide .ch-body{display:flex;flex-direction:column;gap:3px;min-width:0;margin-right:auto}
+.home-grid .ch-wide .ch-n{font-size:15px}
+.home-grid .ch-wide .ch-d{margin-top:0}
 
 /* ── core structure card (굴러가는 방식) ── */
 .core{background:linear-gradient(160deg,#ffffff,#f4faf7);border-color:var(--green-line)}
@@ -345,6 +350,14 @@ main{padding:14px 16px 4px}
           <span class="ch-n">클립</span>
           <span class="ch-d">네이버·인스타 숏폼</span>
         </button>
+        <button class="ch ch-wide" type="button" data-goto="video">
+          <span class="ch-em">💄</span>
+          <span class="ch-body">
+            <span class="ch-n">뷰티 인스타</span>
+            <span class="ch-d">@ourself__be · 내돈내산 릴스</span>
+          </span>
+          <span class="badge g">개설 완료</span>
+        </button>
       </div>
     </section>
 
@@ -490,8 +503,7 @@ main{padding:14px 16px 4px}
         </div>
         <p class="loc" style="margin:0;font-size:12px;font-weight:600;color:var(--muted)">유튜브 · 인스타그램</p>
         <div class="chips">
-          <span class="chip on">서울 거주 외국인 타깃</span>
-          <span class="chip">매니페스팅 · 긍정 에너지</span>
+          <span class="chip on">매니페스팅 · 긍정 에너지</span>
           <span class="chip">영어 바이오 확정</span>
         </div>
       </div>
