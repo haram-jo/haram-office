@@ -114,6 +114,13 @@ html[data-theme="dark"] .icon-btn.theme .i-sun{display:block}
 .col-card .emoji{font-size:25px;line-height:1;margin-top:2px}
 .col-card .cname{margin-top:auto;padding-top:20px;font-size:16.5px;font-weight:600;letter-spacing:-.03em;color:#24221c}
 .col-card .ccount{margin-top:3px;font-size:12.5px;color:#8b8377;letter-spacing:-.005em}
+.col-card.wide{grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:13px;padding:15px 17px 16px}
+.col-card.wide .emoji{margin-top:0;font-size:24px}
+.col-card.wide .wtxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.col-card.wide .cname{margin-top:0;padding-top:0}
+.col-card.wide .ccount{margin-top:0}
+.col-card.wide .go{margin-left:auto;display:flex;align-items:center;color:#8f8574;flex:0 0 auto}
+.col-card.wide .go svg{width:17px;height:17px}
 
 /* home bottom note */
 .note{margin:26px 0 0;text-align:center;font-size:12px;color:#b6ada0;line-height:1.7}
@@ -533,7 +540,7 @@ html[data-theme="dark"] .toast{background:rgba(236,229,210,.96);color:#17160f;bo
       <h4>AI 자동 분류</h4>
       <button class="switch" id="aiSwitch" role="switch" aria-checked="false" aria-label="AI 자동 분류"></button>
     </div>
-    <p class="desc">원하실 때만 API 키를 넣어 두면, 사진을 읽은 문장을 AI가 문맥까지 보고 다섯 가지 카테고리로 분류해 줘요. 키가 없으면 무료 키워드 추천으로 동작해요.</p>
+    <p class="desc">원하실 때만 API 키를 넣어 두면, 사진을 읽은 문장을 AI가 문맥까지 보고 여섯 가지 카테고리로 분류해 줘요. 키가 없으면 무료 키워드 추천으로 동작해요.</p>
     <div id="aiBody" class="key-off">
       <select class="sel" id="aiProvider">
         <option value="openai">OpenAI (GPT)</option>
@@ -581,9 +588,11 @@ var CATS = {
   rel:    { label:"인간관계",       emoji:"🫂", bg:"#f3e7de", ink:"#5b4338", bgD:"#ecd8ca", inkD:"#4a3025" },
   comfort:{ label:"위로와 마음",   emoji:"🌙", bg:"#eae6f3", ink:"#45405e", bgD:"#ded6ef", inkD:"#332c4a" },
   pos:    { label:"긍정과 확언",   emoji:"✨", bg:"#f5f0da", ink:"#5c5232", bgD:"#eee6c7", inkD:"#4a4022" },
-  phil:   { label:"철학",           emoji:"🕊️", bg:"#efe4dc", ink:"#574038", bgD:"#e9d7cb", inkD:"#4a332a" }
+  phil:   { label:"철학",           emoji:"🕊️", bg:"#efe4dc", ink:"#574038", bgD:"#e9d7cb", inkD:"#4a332a" },
+  wish:   { label:"가사와 예쁜 말들", emoji:"🎵", bg:"#e3eef1", ink:"#2e4a53", bgD:"#d2e2e8", inkD:"#20363e" }
 };
-var CAT_ORDER = ["self","rel","comfort","pos","phil"];
+var CAT_ORDER = ["self","rel","comfort","pos","phil","wish"];
+var HOME_CATS = ["self","rel","comfort","pos","wish"];
 var SET_KEY = "mu.settings.v1";
 var SEED_KEY = "mu.seeded.v1";
 var THEME_KEY = "mu.theme.v1";
@@ -627,6 +636,22 @@ function toast(msg){
   toastTimer=setTimeout(function(){ el.classList.remove("on"); },2200);
 }
 function haptic(ms){ if(navigator.vibrate) try{ navigator.vibrate(ms||8); }catch(e){} }
+/* 조사: ‘가사와 예쁜 말들’을/를, ‘…’로/으로 */
+function josaEul(s){
+  var t=String(s||"").replace(/[\s)\]}’'"]+$/,"");
+  if(!t) return "을";
+  var c=t.charCodeAt(t.length-1);
+  if(c<0xAC00||c>0xD7A3) return "을";
+  return ((c-0xAC00)%28===0)?"를":"을";
+}
+function josaRo(s){
+  var t=String(s||"").replace(/[\s)\]}’'"]+$/,"");
+  if(!t) return "로";
+  var c=t.charCodeAt(t.length-1);
+  if(c<0xAC00||c>0xD7A3) return "로";
+  var jong=(c-0xAC00)%28;
+  return (jong===0||jong===8)?"로":"으로";
+}
 
 /* ───────── theme ───────── */
 function isDark(){ return document.documentElement.getAttribute("data-theme")==="dark"; }
@@ -726,15 +751,22 @@ var KEYWORDS={
   rel:["관계","사람","사랑","친구","가족","함께","곁","마음이 통","서로","연결","이해"],
   comfort:["괜찮","위로","계절","쉼","쉬어","피는","꽃","천천히","달","밤","다독","토닥","슬픔","외로"],
   self:["성장","습관","목표","믿음","노력","한 걸음","도전","배움","나아","성취","시작","연습"],
-  phil:["행복","인생","철학","삶","의미","목적지","방식","시간","존재","진리","자유"]
+  phil:["행복","인생","철학","삶","의미","목적지","방식","시간","존재","진리","자유"],
+  wish:["가사","노래","멜로디","후렴","노랫말","편지","위시","wish","진심","고마워","사랑","행복",
+        "기억","꿈","별빛","너의","순간","빛나","마음속","소중"]
+};
+/* 가사·편지에서 자주 나오는 말은 조금 더 세게 잡는다 */
+var KEY_STRONG={
+  wish:["가사","노래","멜로디","후렴","노랫말","편지","위시","wish","별빛"]
 };
 function suggestCat(text){
   if(!text) return null;
-  var best=null,bestScore=0,i,k,words,score;
+  var low=String(text).toLowerCase();
+  var best=null,bestScore=0,i,k,words,score,strong;
   for(i=0;i<CAT_ORDER.length;i++){
-    k=CAT_ORDER[i]; words=KEYWORDS[k]; score=0;
+    k=CAT_ORDER[i]; words=KEYWORDS[k]||[]; strong=KEY_STRONG[k]||[]; score=0;
     for(var w=0;w<words.length;w++){
-      if(text.indexOf(words[w])!==-1) score+=1;
+      if(low.indexOf(words[w])!==-1) score+=(strong.indexOf(words[w])!==-1?2:1);
     }
     if(score>bestScore){ bestScore=score; best=k; }
   }
@@ -747,8 +779,8 @@ function aiClassify(text){
   if(!settings.aiOn||!key) return Promise.resolve(null);
   if(aiBusy) return Promise.resolve(null);
   aiBusy=true;
-  var prompt="다음 문장을 아래 5개 카테고리 중 가장 알맞은 하나로 분류해. "+
-    "키: self(성장과 자기계발), rel(인간관계), comfort(위로와 마음), pos(긍정과 확언), phil(철학). "+
+  var prompt="다음 문장을 아래 6개 카테고리 중 가장 알맞은 하나로 분류해. "+
+    "키: self(성장과 자기계발), rel(인간관계), comfort(위로와 마음), pos(긍정과 확언), phil(철학), wish(가사와 예쁜 말들). "+
     "설명 없이 JSON만: {\"cat\":\"키\"}\n\n문장: "+text;
   var ctrl=new AbortController();
   var timer=setTimeout(function(){ ctrl.abort(); },15000);
@@ -827,8 +859,17 @@ function renderHome(){
   CAT_ORDER.forEach(function(k){ counts[k]=0; });
   quotes.forEach(function(x){ if(counts[x.cat]!=null) counts[x.cat]++; });
   var html="";
-  CAT_ORDER.slice(0,4).forEach(function(k){
+  HOME_CATS.forEach(function(k){
     var c=CATS[k];
+    if(k==="wish"){
+      html+='<button class="col-card wide" data-cat="'+k+'" style="background:'+cBg(c)+'">'+
+        '<span class="emoji">'+c.emoji+'</span>'+
+        '<span class="wtxt"><span class="cname">'+esc(c.label)+'</span>'+
+        '<span class="ccount">'+counts[k]+'개의 문장</span></span>'+
+        '<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>'+
+      '</button>';
+      return;
+    }
     html+='<button class="col-card" data-cat="'+k+'" style="background:'+cBg(c)+'">'+
       '<span class="emoji">'+c.emoji+'</span>'+
       '<span class="cname">'+esc(c.label)+'</span>'+
@@ -1018,7 +1059,7 @@ function refreshSuggestion(){
   var s=suggestCat(text);
   if(s){
     if(addCat!==s){ addCat=s; renderAddCats(); }
-    setSuggestNote("내용을 보고 ‘"+CATS[s].label+"’을 골라 뒀어요");
+    setSuggestNote("내용을 보고 ‘"+CATS[s].label+"’"+josaEul(CATS[s].label)+" 골라 뒀어요");
   }
 }
 function openAdd(){
@@ -1116,7 +1157,7 @@ function maybeAI(){
     if($("#addText").value.trim()!==at) return;   /* text changed meanwhile */
     if(cat&&cat!=="error"&&CATS[cat]){
       if(!catTouched){ addCat=cat; renderAddCats(); }
-      setSuggestNote("AI가 ‘"+CATS[cat].label+"’(으)로 분류했어요",true);
+      setSuggestNote("AI가 ‘"+CATS[cat].label+"’"+josaRo(CATS[cat].label)+" 분류했어요",true);
     }else if(cat==="error"){
       var s=suggestCat(at);
       if(s&&!catTouched){ addCat=s; renderAddCats(); setSuggestNote("AI 연결이 안 돼 키워드로 골라 뒀어요"); }
