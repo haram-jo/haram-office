@@ -901,6 +901,14 @@ function renderChips(){
     html+='<button class="chip'+on+'" data-filter="'+it.k+'">'+esc(it.label)+(n?'<span class="cnt">'+n+'</span>':'')+'</button>';
   });
   $("#chips").innerHTML=html;
+  /* 고른 카테고리가 칸 밖에 있으면 가운데로 (카테고리가 많아져 줄 밖으로 밀린 경우) */
+  var box=$("#chips"), on=box.querySelector(".chip.on");
+  if(on){
+    var br=on.getBoundingClientRect(), cx=box.getBoundingClientRect();
+    if(br.width && (br.left<cx.left-1 || br.right>cx.right+1)){
+      box.scrollLeft+=Math.round((br.left-cx.left)-(cx.width-br.width)/2);
+    }
+  }
 }
 function matches(q){
   if(filter==="bm"){ if(!q.bookmarked) return false; }
