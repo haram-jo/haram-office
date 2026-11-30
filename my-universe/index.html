@@ -1634,7 +1634,10 @@ function cloudBoot(){
       return pushAll(real).then(function(){ setMigrated(); });
     }
     if(!isMigrated()){
-      return pushAll(quotes.filter(function(q){ return !q.seed; }))
+      /* 이 기기에만 있던 문장을 클라우드로 옮긴다. 이미 같은 내용이 클라우드에 있으면 두 번 담지 않는다. */
+      var have={};
+      rows.forEach(function(r){ have[String(r.text||"")]=1; });
+      return pushAll(quotes.filter(function(q){ return !q.seed && !have[String(q.text||"")]; }))
         .then(function(){ setMigrated(); return mergeRemote(rows); });
     }
     return mergeRemote(rows);
