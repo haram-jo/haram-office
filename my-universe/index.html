@@ -578,6 +578,7 @@ html[data-theme="dark"] .toast{background:rgba(236,229,210,.96);color:#17160f;bo
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 (function(){
 "use strict";
@@ -1041,6 +1042,7 @@ function updateQuote(id, patch){
   Object.keys(patch).forEach(function(k){ q[k]=patch[k]; });
   if(patch.createdAt) sortQuotes();
   idbPut(q).catch(function(e){ console.warn(e); });
+  cloudPush(q);
   renderHome(); renderList();
   return q;
 }
@@ -1188,11 +1190,13 @@ function saveQuote(){
     toast("서랍에 담았어요");
     haptic(12);
     renderHome(); renderList();
+    cloudPush(q);
   }).catch(function(e){
     console.warn(e);
     quotes.unshift(q); sortQuotes();
     closeSheet("add"); toast("저장했어요");
     renderHome(); renderList();
+    cloudPush(q);
   });
 }
 
@@ -1239,12 +1243,12 @@ function importBackup(file){
           id:id, text:String(raw.text).slice(0,2000),
           cat:CATS[raw.cat]?raw.cat:"phil",
           memo:raw.memo?String(raw.memo):"",
-          img:(typeof raw.img==="string"&&raw.img.indexOf("data:image")===0)?raw.img:null,
+          img:(typeof raw.img==="string"&&(raw.img.indexOf("data:image")===0||/^https?:\/\//i.test(raw.img)))?raw.img:null,
           liked:!!raw.liked, bookmarked:!!raw.bookmarked,
           createdAt:Number(raw.createdAt)||Date.now()
         };
         added++;
-        chain=chain.then(function(){ return idbPut(q); }).then(function(){ quotes.push(q); });
+        chain=chain.then(function(){ return idbPut(q); }).then(function(){ quotes.push(q); cloudPush(q); });
       });
       chain.then(function(){
         sortQuotes();
@@ -1377,6 +1381,7 @@ function bind(){
     if(!confirm("이 문장을 서랍에서 지울까요?")) return;
     var id=detailId;
     idbDel(id).catch(function(e){ console.warn(e); });
+    cloudDelete(id);
     quotes=quotes.filter(function(x){ return x.id!==id; });
     detailId=null;
     closeSheet("detail");
@@ -1446,6 +1451,200 @@ function bind(){
   });
 }
 
+/* ───────── cloud (Supabase) ───────── */
+var SB_URL="https://icrsqnjbzkwtutjholxt.supabase.co";
+var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljcnNxbmpiemt3dHV0amhvbHh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTM3MDQsImV4cCI6MjExMTU4OTcwNH0.nFBzpTtNcJ4VOEO7MTul8LEU0Cl80tQts4GhTVgvfHo";
+var SB_BUCKET="universe-images";
+var MIGRATED_KEY="mu.cloud.migrated.v1";
+var OPS_KEY="mu.cloud.ops.v1";
+var sb=null, cloudOn=false;
+
+function cloudInit(){
+  try{
+    if(window.supabase && window.supabase.createClient){
+      sb=window.supabase.createClient(SB_URL,SB_KEY,{
+        auth:{ persistSession:false, autoRefreshToken:false, detectSessionInUrl:false }
+      });
+      cloudOn=true;
+    }
+  }catch(e){ console.warn("cloud init",e); }
+  return cloudOn;
+}
+function cloudReady(){ return !!(cloudOn && sb); }
+
+function rowToQuote(r){
+  return {
+    id:String(r.id), text:r.text||"",
+    cat:(r.category&&CATS[r.category])?r.category:"phil",
+    memo:r.memo||"", img:r.image_url?r.image_url:null,
+    liked:!!r.liked, bookmarked:!!r.bookmarked,
+    createdAt:Number(r.created_at)||Date.now(),
+    updatedAt:Number(r.updated_at)||0
+  };
+}
+function quoteToRow(q){
+  return {
+    id:q.id, text:q.text||"",
+    category:(q.cat&&CATS[q.cat])?q.cat:"phil",
+    memo:q.memo||"", source:"",
+    liked:!!q.liked, bookmarked:!!q.bookmarked,
+    image_url:(typeof q.img==="string"&&/^https?:/i.test(q.img))?q.img:"",
+    created_at:Number(q.createdAt)||Date.now(),
+    updated_at:Date.now()
+  };
+}
+function isDataImg(s){ return typeof s==="string" && s.indexOf("data:")===0; }
+function dataUrlBlob(dataUrl){
+  var m=/^data:([^;,]+)[^,]*,/.exec(dataUrl||"");
+  var mime=(m&&m[1])||"image/jpeg";
+  var b64=String(dataUrl).split(",")[1]||"";
+  var bin=atob(b64), n=bin.length, u8=new Uint8Array(n);
+  for(var i=0;i<n;i++) u8[i]=bin.charCodeAt(i);
+  return new Blob([u8],{type:mime});
+}
+function uploadImg(q){
+  if(!isDataImg(q.img)) return Promise.resolve(q.img||"");
+  var path=q.id+(/^data:image\/png/.test(q.img)?".png":".jpg");
+  var blob;
+  try{ blob=dataUrlBlob(q.img); }catch(e){ return Promise.resolve(""); }
+  return sb.storage.from(SB_BUCKET)
+    .upload(path,blob,{contentType:blob.type||"image/jpeg",upsert:true,cacheControl:"2592000"})
+    .then(function(res){
+      if(res.error && !/exists/i.test(res.error.message||"")) throw res.error;
+      return sb.storage.from(SB_BUCKET).getPublicUrl(path).data.publicUrl;
+    });
+}
+function cloudPush(q){
+  if(!cloudReady()||!q||q.seed) return Promise.resolve(false);
+  return uploadImg(q).then(function(url){
+    if(url && url!==q.img){
+      q.img=url;
+      try{ idbPut(q).catch(function(){}); }catch(e){}
+    }
+    return sb.from("quotes").upsert(quoteToRow(q),{onConflict:"id"});
+  }).then(function(res){
+    if(res&&res.error) throw res.error;
+    dropOp("put",q.id);
+    return true;
+  }).catch(function(e){
+    console.warn("cloud push",e);
+    addOp({op:"put",id:q.id});
+    return false;
+  });
+}
+function cloudDelete(id){
+  if(!cloudReady()||!id) return Promise.resolve(false);
+  return sb.storage.from(SB_BUCKET).remove([id+".jpg",id+".png"]).catch(function(){})
+    .then(function(){ return sb.from("quotes").delete().eq("id",id); })
+    .then(function(res){
+      if(res&&res.error) throw res.error;
+      dropOp("del",id); dropOp("put",id);
+      return true;
+    }).catch(function(e){
+      console.warn("cloud delete",e);
+      addOp({op:"del",id:id});
+      return false;
+    });
+}
+
+/* 실패한 작업은 남겨 뒀다가 다음 실행 때 다시 보낸다 (오프라인 대비) */
+function readOps(){ try{ return JSON.parse(localStorage.getItem(OPS_KEY)||"[]"); }catch(e){ return []; } }
+function writeOps(a){ try{ localStorage.setItem(OPS_KEY,JSON.stringify(a.slice(-200))); }catch(e){} }
+function addOp(o){
+  var a=readOps().filter(function(x){ return !(x.op===o.op&&x.id===o.id); });
+  a.push(o); writeOps(a);
+}
+function dropOp(op,id){
+  var a=readOps(), b=a.filter(function(x){ return !(x.op===op&&x.id===id); });
+  if(b.length!==a.length) writeOps(b);
+}
+function pendingPut(id){
+  return readOps().some(function(x){ return x.op==="put"&&x.id===id; });
+}
+function flushOps(){
+  var ops=readOps();
+  if(!ops.length||!cloudReady()) return Promise.resolve();
+  var chain=Promise.resolve();
+  ops.forEach(function(o){
+    chain=chain.then(function(){
+      if(o.op==="del") return cloudDelete(o.id);
+      var q=quotes.filter(function(x){ return x.id===o.id; })[0];
+      if(!q){ dropOp("put",o.id); return; }
+      return cloudPush(q);
+    });
+  });
+  return chain;
+}
+
+function setMigrated(){ try{ localStorage.setItem(MIGRATED_KEY,"1"); }catch(e){} }
+function isMigrated(){ try{ return localStorage.getItem(MIGRATED_KEY)==="1"; }catch(e){ return false; } }
+
+function pushAll(list){
+  var chain=Promise.resolve();
+  (list||[]).forEach(function(q){
+    chain=chain.then(function(){ return cloudPush(q); });
+  });
+  return chain;
+}
+
+/* 클라우드를 기준으로 기기 저장소를 맞춘다 (보내지 못한 것·샘플은 남긴다) */
+function mergeRemote(rows){
+  var remote=(rows||[]).map(rowToQuote);
+  var seen={}; remote.forEach(function(q){ seen[q.id]=1; });
+  var extra=quotes.filter(function(q){ return !seen[q.id] && (q.seed || pendingPut(q.id)); });
+  var merged=remote.concat(extra);
+  var keep={}; merged.forEach(function(q){ keep[q.id]=1; });
+  var gone=quotes.filter(function(q){ return !keep[q.id]; });
+  var chain=Promise.resolve();
+  merged.forEach(function(q){ chain=chain.then(function(){ return idbPut(q).catch(function(){}); }); });
+  gone.forEach(function(q){ chain=chain.then(function(){ return idbDel(q.id).catch(function(){}); }); });
+  return chain.then(function(){
+    quotes=merged;
+    sortQuotes();
+    if(todayIdx>=quotes.length) todayIdx=0;
+    renderHome(); renderList(); syncSettingsUI();
+  });
+}
+
+/* 처음 쓰는 기기의 빈 서랍에 보여 줄 예시 문장 (클라우드에는 올리지 않는다) */
+function ensureSeed(){
+  if(quotes.length) return Promise.resolve();
+  if(localStorage.getItem(SEED_KEY)) return Promise.resolve();
+  var chain=Promise.resolve();
+  SAMPLES.forEach(function(s){
+    var q={ id:uid(), text:s.text, cat:s.cat, memo:s.memo||"", img:null,
+      liked:false, bookmarked:false, seed:true, createdAt:Date.now()-s.days*86400000 };
+    chain=chain.then(function(){ return idbPut(q).catch(function(){}); }).then(function(){ quotes.push(q); });
+  });
+  return chain.then(function(){
+    try{ localStorage.setItem(SEED_KEY,"1"); }catch(e){}
+    sortQuotes(); renderHome(); renderList(); syncSettingsUI();
+  });
+}
+
+function cloudBoot(){
+  if(!cloudInit()) return Promise.resolve();
+  return sb.from("quotes").select("*").then(function(res){
+    if(res.error) throw res.error;
+    var rows=res.data||[];
+    if(!rows.length){
+      if(isMigrated()) return mergeRemote([]);
+      var real=quotes.filter(function(q){ return !q.seed; });
+      if(!real.length){ setMigrated(); return ensureSeed(); }
+      return pushAll(real).then(function(){ setMigrated(); });
+    }
+    if(!isMigrated()){
+      return pushAll(quotes.filter(function(q){ return !q.seed; }))
+        .then(function(){ setMigrated(); return mergeRemote(rows); });
+    }
+    return mergeRemote(rows);
+  }).then(function(){ return flushOps(); })
+   .catch(function(e){
+     console.warn("cloud boot",e);
+     if(!quotes.length) return ensureSeed();
+   });
+}
+
 /* ───────── boot ───────── */
 function boot(){
   loadSettings();
@@ -1456,20 +1655,12 @@ function boot(){
     return idbAll();
   }).then(function(list){
     quotes=list||[];
-    if(!quotes.length && !localStorage.getItem(SEED_KEY)){
-      var chain=Promise.resolve();
-      SAMPLES.forEach(function(s){
-        var q={ id:uid(), text:s.text, cat:s.cat, memo:s.memo||"", img:null,
-          liked:false, bookmarked:false, createdAt:Date.now()-s.days*86400000 };
-        chain=chain.then(function(){ return idbPut(q); }).then(function(){ quotes.push(q); });
-      });
-      return chain.then(function(){ try{ localStorage.setItem(SEED_KEY,"1"); }catch(e){} });
-    }
   }).then(function(){
     sortQuotes();
     renderHome();
     renderList();
     syncSettingsUI();
+    cloudBoot();
   }).catch(function(e){
     console.warn("boot",e);
     /* IndexedDB unavailable (private mode etc.) – in-memory fallback */
