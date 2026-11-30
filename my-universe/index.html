@@ -1638,7 +1638,8 @@ function cloudBoot(){
       var have={};
       rows.forEach(function(r){ have[String(r.text||"")]=1; });
       return pushAll(quotes.filter(function(q){ return !q.seed && !have[String(q.text||"")]; }))
-        .then(function(){ setMigrated(); return mergeRemote(rows); });
+        .then(function(){ setMigrated(); return sb.from("quotes").select("*"); })
+        .then(function(r2){ return mergeRemote((r2&&!r2.error&&r2.data)?r2.data:rows); });
     }
     return mergeRemote(rows);
   }).then(function(){ return flushOps(); })
