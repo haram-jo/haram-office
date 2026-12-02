@@ -1,1 +1,1636 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Becoming Her.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<title>Becoming Her. 2027</title>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-soft: #EFECE5;
+    --ink: #2B2926;
+    --ink-muted: #7B756C;
+    --ink-faint: #A6A096;
+    --border: #E5E0D7;
+    --accent: #6E6559;
+    --accent-soft: #E9E4DA;
+    --sage: #6D7B6E;
+    --sage-soft: #E9EDE8;
+    --danger: #B35C52;
+    --radius: 12px;
+    --radius-sm: 9px;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-serif: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    --font-hand: 'Gaegu', 'Nanum Pen', cursive;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 18px 16px 24px;
+  }
+
+  @media (min-width: 760px) {
+    .app-shell {
+      max-width: 880px;
+      padding: 28px 28px 36px;
+    }
+  }
+
+  /* Header */
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .micro-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .app-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .app-subtitle {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .icon-btn:active {
+    background: var(--surface-soft);
+  }
+
+  /* Sections & Cards */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 9px;
+  }
+
+  .section-head:first-child {
+    margin-top: 0;
+  }
+
+  .section-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .section-link {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+  }
+
+  .card-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+  }
+
+  /* Affirmation */
+  .affirmation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .affirmation-en {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 5px;
+  }
+
+  .affirmation-ko {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .affirmation-controls {
+    display: flex;
+    gap: 4px;
+  }
+
+  .mini-pill-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .home-two-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 22px;
+  }
+
+  .home-two-col .section-head {
+    margin-top: 0;
+  }
+
+  @media (min-width: 760px) {
+    .home-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+  }
+
+  /* Keywords */
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .keyword-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+
+  /* Aligned Actions */
+  .action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .action-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink-muted);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #fff;
+  }
+
+  .action-item.done .action-check {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+
+  .action-text {
+    font-size: 12.5px;
+    flex: 1;
+    color: var(--ink);
+  }
+
+  .action-item.done .action-text {
+    color: var(--ink-faint);
+    text-decoration: line-through;
+  }
+
+  .action-del {
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    font-size: 13px;
+    padding: 2px 4px;
+    cursor: pointer;
+  }
+
+  .inline-add {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .input:focus, .textarea:focus, .select:focus {
+    border-color: var(--accent);
+  }
+
+  .textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 82px;
+    line-height: 1.5;
+    outline: none;
+  }
+
+  .select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid #E5C8C4;
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Home Vision Preview (small polaroid thumbnails) */
+  .vision-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 390px) {
+    .vision-preview-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .mini-polaroid {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 4px 7px;
+    box-shadow: 0 2px 6px rgba(43, 41, 38, 0.05);
+    cursor: pointer;
+  }
+
+  .mini-polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+  }
+
+  /* Filter Chips */
+  .chip-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .filter-chip.active {
+    background: var(--sage-soft);
+    border-color: #C7D1C6;
+    color: #3E4A3F;
+    font-weight: 600;
+  }
+
+  /* Scrapbook Collage Board (Vision Tab) */
+  .board-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .board-hint {
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .board-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .collage-board {
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.65) 0%, transparent 55%),
+      radial-gradient(circle at 85% 80%, rgba(232,226,214,0.6) 0%, transparent 50%),
+      #EDE9E0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 16px 30px;
+    min-height: 460px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 12px rgba(43, 41, 38, 0.04);
+  }
+
+  .collage-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .collage-grid > * {
+    width: 88%;
+  }
+
+  .collage-grid > *:nth-child(odd) {
+    align-self: flex-start;
+  }
+
+  .collage-grid > *:nth-child(even) {
+    align-self: flex-end;
+  }
+
+  @media (min-width: 760px) {
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px 20px;
+      align-items: start;
+    }
+    .collage-grid > * {
+      width: 100%;
+    }
+  }
+
+  .scrap-photo {
+    position: relative;
+    background: #FFFFFF;
+    padding: 8px 8px 11px;
+    border-radius: 3px;
+    box-shadow: 0 5px 16px rgba(43, 41, 38, 0.12), 0 1px 3px rgba(43, 41, 38, 0.06);
+    cursor: pointer;
+    transition: transform 0.16s ease;
+    user-select: none;
+  }
+
+  .scrap-photo:active {
+    transform: scale(0.98) !important;
+  }
+
+  .scrap-tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 56px;
+    height: 17px;
+    background: rgba(226, 217, 198, 0.85);
+    border-left: 1px dashed rgba(180, 168, 145, 0.45);
+    border-right: 1px dashed rgba(180, 168, 145, 0.45);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    pointer-events: none;
+  }
+
+  .scrap-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 1px;
+  }
+
+  .scrap-caption {
+    font-family: var(--font-hand);
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-top: 7px;
+    line-height: 1.25;
+  }
+
+  .scrap-note {
+    position: relative;
+    background: #F9F7F2;
+    border: 1px solid #E3DDD0;
+    padding: 12px 12px 11px;
+    border-radius: 2px;
+    box-shadow: 0 3px 10px rgba(43, 41, 38, 0.09);
+    cursor: pointer;
+    font-family: var(--font-hand);
+    color: var(--ink);
+  }
+
+  .scrap-note-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+
+  .scrap-note-body {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+    color: #4D4942;
+    white-space: pre-wrap;
+  }
+
+  /* Journal Cards */
+  .journal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .journal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+
+  .journal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+  }
+
+  .badge.evidence {
+    background: var(--sage-soft);
+    color: var(--sage);
+  }
+
+  .badge.scripting {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .journal-date {
+    font-size: 10.5px;
+    color: var(--ink-faint);
+  }
+
+  .journal-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+
+  .journal-body {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.55;
+  }
+
+  /* Future & Time Capsule */
+  .capsule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+
+  .capsule-locked {
+    background: var(--surface-soft);
+    border-style: dashed;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(246, 244, 239, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    z-index: 40;
+  }
+
+  .bottom-nav-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 5px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--ink-faint);
+    font-family: inherit;
+    font-size: 10.5px;
+    cursor: pointer;
+  }
+
+  .nav-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 28, 25, 0.42);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 600px) {
+    .modal-backdrop {
+      align-items: center;
+    }
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 440px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .field {
+    margin-bottom: 10px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .detail-img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .empty-note {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--ink-faint);
+    font-size: 12px;
+  }
+
+  .row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header" id="appHeader">
+    <div>
+      <div class="micro-label" id="hdrMicro" style="display:none;"></div>
+      <h1 class="app-title" id="hdrTitle">Becoming Her.</h1>
+      <div class="app-subtitle" id="hdrSub">2027 — The year of becoming</div>
+    </div>
+    <button class="icon-btn" id="headerAddBtn" type="button">+ 기록</button>
+  </header>
+
+  <main id="mainView"></main>
+</div>
+
+<nav class="bottom-nav" aria-label="하단 메뉴">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn" data-tab="home" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>home</span>
+    </button>
+    <button class="nav-btn" data-tab="vision" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+      <span>vision</span>
+    </button>
+    <button class="nav-btn" data-tab="journal" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V5.5"/></svg>
+      <span>journal</span>
+    </button>
+    <button class="nav-btn" data-tab="future" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L19.5 10.5l-5.3 2.2L12 18l-2.2-5.3L4.5 10.5l5.3-2.2z"/></svg>
+      <span>future</span>
+    </button>
+  </div>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-sheet" id="modalSheet"></div>
+</div>
+
+<script>
+(function () {
+  const DEFAULT_AFFIRMATIONS = [
+    {
+      en: "Everything I desire is already on its way to me.",
+      ko: "내가 원하는 모든 것은 이미 나에게 오고 있다."
+    },
+    {
+      en: "Everything happens at the best timing, in the best way.",
+      ko: "일어나는 모든 일은 결국 가장 좋은 타이밍에 가장 좋은 일들이 일어난다."
+    },
+    {
+      en: "I am calm, grounded, and magnetic to abundance.",
+      ko: "나는 평온하고 단단하며 풍요를 자연스럽게 끌어당긴다."
+    }
+  ];
+
+  const DEFAULT_KEYWORDS = ["평온한 성장", "경제적 풍요", "나다운 하루", "단단한 마음"];
+
+  const DEFAULT_CATEGORIES = ["Main", "라이프", "커리어", "관계", "여행"];
+
+  const DEFAULT_VISIONS = [
+    {
+      id: "v1",
+      kind: "photo",
+      title: "My 2027 ♡",
+      category: "라이프",
+      img: "peace.jpg",
+      note: "아침 햇살 아래 여유롭게 호흡하며 하루를 여는 나.",
+      tilt: -2.2
+    },
+    {
+      id: "v2",
+      kind: "photo",
+      title: "Travel the world",
+      category: "여행",
+      img: "travel.jpg",
+      note: "좋아하는 곳으로 자유롭게 떠나는 여행.",
+      tilt: 1.8
+    },
+    {
+      id: "v3",
+      kind: "photo",
+      title: "Career & Growth",
+      category: "커리어",
+      img: "career.jpg",
+      note: "내 실력으로 인정받고 원하는 일에서 성과를 내는 매일.",
+      tilt: 1.4
+    },
+    {
+      id: "v4",
+      kind: "note",
+      title: "My 2027 Checklist",
+      category: "Main",
+      note: "□ Deeper with God\n□ Financial freedom\n□ Healthy & Energetic\n□ Travel the world\n□ Be the woman I dream of",
+      tilt: -1.5
+    },
+    {
+      id: "v5",
+      kind: "photo",
+      title: "Abundance",
+      category: "라이프",
+      img: "abundance.jpg",
+      note: "돈 걱정 없이 내가 원하는 공간과 경험을 선택하는 여유.",
+      tilt: -1.8
+    },
+    {
+      id: "v6",
+      kind: "note",
+      title: "Keywords ♡",
+      category: "Main",
+      note: "Faith\nGrowth\nAbundance\nFreedom ♡",
+      tilt: 2.1
+    }
+  ];
+
+  const DEFAULT_ACTIONS = [
+    { id: "a1", text: "아침 긍정확언 한 번 소리 내어 읽기", done: false },
+    { id: "a2", text: "오늘 감사한 작은 일 1가지 적기", done: false }
+  ];
+
+  const DEFAULT_JOURNALS = [
+    {
+      id: "j1",
+      type: "Evidence",
+      date: "2026-12-02",
+      title: "내 공간과 루틴이 조금씩 자리 잡아가고 있다",
+      body: "작은 부업과 블로그 글쓰기를 꾸준히 이어가면서 내가 원하는 삶의 방향에 하루씩 가까워지고 있다는 증거가 쌓이고 있다."
+    },
+    {
+      id: "j2",
+      type: "Scripting",
+      date: "2026-12-02",
+      title: "2027년의 어느 평화로운 토요일 아침",
+      body: "햇빛이 들어오는 조용한 내 집에서 따뜻한 차를 마시며 하루를 시작했다. 하고 싶은 일들이 자연스럽게 이어지고, 마음도 통장도 여유롭다."
+    }
+  ];
+
+  const DEFAULT_FUTURE_SELF = {
+    persona: "2027년의 나는 조급해하지 않고, 내가 원하는 속도로 단단하게 성장하는 사람이다.",
+    idealDay: "아침 7시 반 가벼운 스트레칭과 따뜻한 물 한 잔으로 시작해, 내가 좋아하는 일에 몰입하고 저녁엔 온전히 나만의 시간을 누린다."
+  };
+
+  const DEFAULT_CAPSULES = [
+    {
+      id: "c1",
+      title: "2027년 1월 1일의 나에게",
+      openDate: "2027-01-01",
+      body: "2026년 겨울에 이 앱을 만들면서 설레했던 마음을 기억해. 지금 너는 분명 더 단단하고 빛나는 자리에 있을 거야. 정말 고생 많았어!",
+      forceOpened: false
+    }
+  ];
+
+  function loadKey(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return JSON.parse(JSON.stringify(fallback));
+      return JSON.parse(raw);
+    } catch (e) {
+      return JSON.parse(JSON.stringify(fallback));
+    }
+  }
+
+  function saveKey(key, val) {
+    localStorage.setItem(key, JSON.stringify(val));
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  let currentTab = sessionStorage.getItem("bh27_tab") || "home";
+  let visionFilter = "Main";
+  let journalFilter = "전체";
+
+  const mainView = document.getElementById("mainView");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalSheet = document.getElementById("modalSheet");
+  const headerAddBtn = document.getElementById("headerAddBtn");
+  const hdrMicro = document.getElementById("hdrMicro");
+  const hdrTitle = document.getElementById("hdrTitle");
+  const hdrSub = document.getElementById("hdrSub");
+
+  function updateHeader() {
+    if (currentTab === "vision") {
+      hdrMicro.style.display = "block";
+      hdrMicro.textContent = "VISION";
+      hdrTitle.textContent = "My 2027.";
+      hdrSub.textContent = "A life that feels like me.";
+      headerAddBtn.textContent = "+ 사진";
+    } else {
+      hdrMicro.style.display = "none";
+      hdrMicro.textContent = "";
+      hdrTitle.textContent = "Becoming Her.";
+      hdrSub.textContent = "2027 — The year of becoming";
+      headerAddBtn.textContent = currentTab === "future" ? "+ 편지" : "+ 기록";
+    }
+  }
+
+  function setTab(tab) {
+    currentTab = tab;
+    sessionStorage.setItem("bh27_tab", tab);
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === tab);
+    });
+    updateHeader();
+    render();
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove("open");
+    modalSheet.innerHTML = "";
+  }
+
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+
+  function openModal(html) {
+    modalSheet.innerHTML = html;
+    modalBackdrop.classList.add("open");
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    if (currentTab === "home") renderHome();
+    else if (currentTab === "vision") renderVision();
+    else if (currentTab === "journal") renderJournal();
+    else if (currentTab === "future") renderFuture();
+  }
+
+  function renderHome() {
+    const affs = loadKey("bh27_affirmations", DEFAULT_AFFIRMATIONS);
+    const affIdxRaw = loadKey("bh27_aff_idx", 0);
+    const idx = affs.length ? ((affIdxRaw % affs.length) + affs.length) % affs.length : 0;
+    const aff = affs[idx] || DEFAULT_AFFIRMATIONS[0];
+
+    const keywords = loadKey("bh27_keywords", DEFAULT_KEYWORDS);
+    const actions = loadKey("bh27_actions", DEFAULT_ACTIONS);
+
+    mainView.innerHTML = `
+      <div class="card-soft">
+        <div class="affirmation-top" style="margin-bottom:8px;">
+          <div class="affirmation-controls" style="margin-left:auto;">
+            <button class="mini-pill-btn" id="nextAffBtn" type="button">다른 확언</button>
+            <button class="mini-pill-btn" id="addAffBtn" type="button">+ 추가</button>
+          </div>
+        </div>
+        <p class="affirmation-en">${esc(aff.en)}</p>
+        <p class="affirmation-ko">${esc(aff.ko)}</p>
+      </div>
+
+      <div class="home-two-col">
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">올해의 키워드</h2>
+            <button class="section-link" id="editKwBtn" type="button">수정</button>
+          </div>
+          <div class="card">
+            <div class="keyword-row">
+              ${keywords.map((k) => `<span class="keyword-chip"># ${esc(k)}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">오늘 집중할 것</h2>
+          </div>
+          <div class="card">
+            <div class="action-list" id="actionList">
+              ${actions.map((a) => `
+                <div class="action-item ${a.done ? "done" : ""}" data-id="${esc(a.id)}">
+                  <div class="action-check">${a.done ? "✓" : ""}</div>
+                  <div class="action-text">${esc(a.text)}</div>
+                  <button class="action-del" data-del="${esc(a.id)}" type="button" aria-label="삭제">×</button>
+                </div>
+              `).join("")}
+            </div>
+            <form class="inline-add" id="addActionForm">
+              <input class="input" id="newActionInput" placeholder="꿈에 가까워지는 오늘의 작은 행동..." maxlength="80">
+              <button class="btn-primary" type="submit">추가</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("nextAffBtn").onclick = () => {
+      saveKey("bh27_aff_idx", idx + 1);
+      renderHome();
+    };
+    document.getElementById("addAffBtn").onclick = openAffirmationModal;
+    document.getElementById("editKwBtn").onclick = openKeywordModal;
+
+    document.getElementById("actionList").addEventListener("click", (e) => {
+      const delId = e.target.dataset.del;
+      if (delId) {
+        e.stopPropagation();
+        const next = loadKey("bh27_actions", DEFAULT_ACTIONS).filter((x) => x.id !== delId);
+        saveKey("bh27_actions", next);
+        renderHome();
+        return;
+      }
+      const item = e.target.closest(".action-item");
+      if (item) {
+        const id = item.dataset.id;
+        const next = loadKey("bh27_actions", DEFAULT_ACTIONS).map((x) =>
+          x.id === id ? { ...x, done: !x.done } : x
+        );
+        saveKey("bh27_actions", next);
+        renderHome();
+      }
+    });
+
+    document.getElementById("addActionForm").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("newActionInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      const next = loadKey("bh27_actions", DEFAULT_ACTIONS);
+      next.push({ id: "a" + Date.now(), text: val, done: false });
+      saveKey("bh27_actions", next);
+      renderHome();
+    };
+  }
+
+  function renderVision() {
+    const visions = loadKey("bh27_visions", DEFAULT_VISIONS);
+
+    mainView.innerHTML = `
+      <div class="board-toolbar">
+        <span class="board-hint">사진을 눌러 메모를 보거나 정리할 수 있어요</span>
+        <div class="board-actions">
+          <button class="btn-secondary" id="openAddNoteBtn" type="button">+ 메모지</button>
+          <button class="btn-primary" id="openAddVisionBtn" type="button">+ 사진</button>
+        </div>
+      </div>
+
+      <div class="collage-board">
+        ${visions.length ? `
+          <div class="collage-grid">
+            ${visions.map((v, i) => {
+              const tilt = v.tilt !== undefined ? v.tilt : (i % 2 === 0 ? -1.8 : 1.6);
+              if (v.kind === "note") {
+                return `
+                  <div class="scrap-note" style="transform:rotate(${tilt}deg);" data-vid="${esc(v.id)}">
+                    <div class="scrap-tape"></div>
+                    ${v.title ? `<div class="scrap-note-title">${esc(v.title)}</div>` : ""}
+                    <p class="scrap-note-body">${esc(v.note)}</p>
+                  </div>
+                `;
+              }
+              return `
+                <div class="scrap-photo" style="transform:rotate(${tilt}deg);" data-vid="${esc(v.id)}">
+                  <div class="scrap-tape"></div>
+                  <img src="${esc(v.img)}" alt="${esc(v.title || "vision")}">
+                  ${v.title ? `<div class="scrap-caption">${esc(v.title)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `<div class="empty-note">아직 보드에 사진이 없어요. 위 버튼으로 추가해 보세요.</div>`}
+      </div>
+    `;
+
+    document.getElementById("openAddVisionBtn").onclick = openAddVisionModal;
+    document.getElementById("openAddNoteBtn").onclick = openAddNoteStickerModal;
+    mainView.querySelectorAll("[data-vid]").forEach((el) => {
+      el.onclick = () => openVisionDetail(el.dataset.vid);
+    });
+  }
+
+  function renderJournal() {
+    const journals = loadKey("bh27_journals", DEFAULT_JOURNALS);
+    const types = ["전체", "Evidence", "Scripting", "감사·감정", "월간 회고"];
+    const filtered = journalFilter === "전체" ? journals : journals.filter((j) => j.type === journalFilter);
+
+    mainView.innerHTML = `
+      <div class="section-head" style="margin-top:0;">
+        <h2 class="section-title">매니페스팅 일기</h2>
+        <button class="btn-primary" id="openAddJournalBtn" type="button">+ 일기 쓰기</button>
+      </div>
+      <div class="chip-scroll" id="journalChips">
+        ${types.map((t) => `
+          <button class="filter-chip ${journalFilter === t ? "active" : ""}" data-type="${esc(t)}" type="button">${esc(t)}</button>
+        `).join("")}
+      </div>
+      ${filtered.length ? `
+        <div class="journal-list">
+          ${filtered.slice().reverse().map((j) => `
+            <article class="journal-card">
+              <div class="journal-top">
+                <span class="badge ${j.type === "Evidence" ? "evidence" : j.type === "Scripting" ? "scripting" : ""}">${esc(j.type)}</span>
+                <span class="journal-date">${esc(j.date)}</span>
+              </div>
+              <h3 class="journal-title">${esc(j.title)}</h3>
+              <p class="journal-body">${esc(j.body)}</p>
+              <div class="row-actions">
+                <button class="section-link" data-jdel="${esc(j.id)}" type="button" style="font-size:11px;color:var(--ink-faint);">삭제</button>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      ` : `<div class="empty-note">첫 기록을 남겨보세요. 작은 증거 하나도 좋아요.</div>`}
+    `;
+
+    document.getElementById("openAddJournalBtn").onclick = openAddJournalModal;
+    document.getElementById("journalChips").addEventListener("click", (e) => {
+      const t = e.target.dataset.type;
+      if (!t) return;
+      journalFilter = t;
+      renderJournal();
+    });
+    mainView.querySelectorAll("[data-jdel]").forEach((btn) => {
+      btn.onclick = () => {
+        const next = loadKey("bh27_journals", DEFAULT_JOURNALS).filter((x) => x.id !== btn.dataset.jdel);
+        saveKey("bh27_journals", next);
+        renderJournal();
+      };
+    });
+  }
+
+  function renderFuture() {
+    const fs = loadKey("bh27_future_self", DEFAULT_FUTURE_SELF);
+    const capsules = loadKey("bh27_capsules", DEFAULT_CAPSULES);
+    const today = todayStr();
+
+    mainView.innerHTML = `
+      <div class="section-head" style="margin-top:0;">
+        <h2 class="section-title">Future Self · 2027년의 나</h2>
+        <button class="section-link" id="editFutureSelfBtn" type="button">편집</button>
+      </div>
+      <div class="card">
+        <div class="micro-label">WHO I AM BECOMING</div>
+        <p style="margin:2px 0 10px;font-size:12.5px;">${esc(fs.persona)}</p>
+        <div class="micro-label">IDEAL DAY</div>
+        <p style="margin:2px 0 0;font-size:12px;color:var(--ink-muted);">${esc(fs.idealDay)}</p>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Time Capsule · 미래 편지</h2>
+        <button class="btn-primary" id="openAddCapsuleBtn" type="button">+ 편지 쓰기</button>
+      </div>
+      <div class="journal-list">
+        ${capsules.slice().reverse().map((c) => {
+          const unlocked = c.forceOpened || (c.openDate <= today);
+          return `
+            <article class="capsule-card ${unlocked ? "" : "capsule-locked"}">
+              <div class="journal-top">
+                <span class="badge">${unlocked ? "열림" : "봉인 중"}</span>
+                <span class="journal-date">개봉일 ${esc(c.openDate)}</span>
+              </div>
+              <h3 class="journal-title">${esc(c.title)}</h3>
+              ${unlocked
+                ? `<p class="journal-body">${esc(c.body)}</p>`
+                : `<p class="journal-body" style="color:var(--ink-faint);">${esc(c.openDate)}에 열리는 미래 편지예요.</p>`}
+              <div class="row-actions">
+                ${!unlocked ? `<button class="mini-pill-btn" data-copen="${esc(c.id)}" type="button">미리 열기</button>` : ""}
+                <button class="section-link" data-cdel="${esc(c.id)}" type="button" style="font-size:11px;color:var(--ink-faint);">삭제</button>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    document.getElementById("editFutureSelfBtn").onclick = openFutureSelfModal;
+    document.getElementById("openAddCapsuleBtn").onclick = openAddCapsuleModal;
+    mainView.querySelectorAll("[data-copen]").forEach((btn) => {
+      btn.onclick = () => {
+        const next = loadKey("bh27_capsules", DEFAULT_CAPSULES).map((c) =>
+          c.id === btn.dataset.copen ? { ...c, forceOpened: true } : c
+        );
+        saveKey("bh27_capsules", next);
+        renderFuture();
+      };
+    });
+    mainView.querySelectorAll("[data-cdel]").forEach((btn) => {
+      btn.onclick = () => {
+        const next = loadKey("bh27_capsules", DEFAULT_CAPSULES).filter((c) => c.id !== btn.dataset.cdel);
+        saveKey("bh27_capsules", next);
+        renderFuture();
+      };
+    });
+  }
+
+  /* Modals */
+  function openAffirmationModal() {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">긍정확언 추가</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">영어 문장 (선택)</label>
+        <input class="input" id="affEn" placeholder="I attract what aligns with me.">
+      </div>
+      <div class="field">
+        <label class="field-label">한국어 확언</label>
+        <textarea class="textarea" id="affKo" placeholder="나와 결이 맞는 좋은 일들이 자연스럽게 찾아온다."></textarea>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="affSave" type="button">저장하기</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("affSave").onclick = () => {
+      const en = document.getElementById("affEn").value.trim();
+      const ko = document.getElementById("affKo").value.trim();
+      if (!ko && !en) return;
+      const list = loadKey("bh27_affirmations", DEFAULT_AFFIRMATIONS);
+      list.push({ en: en || ko, ko: ko || en });
+      saveKey("bh27_affirmations", list);
+      saveKey("bh27_aff_idx", list.length - 1);
+      closeModal();
+      render();
+    };
+  }
+
+  function openKeywordModal() {
+    const keywords = loadKey("bh27_keywords", DEFAULT_KEYWORDS);
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">올해의 키워드 수정</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">쉼표(,)로 구분해서 적어주세요</label>
+        <input class="input" id="kwInput" value="${esc(keywords.join(", "))}">
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="kwSave" type="button">저장</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("kwSave").onclick = () => {
+      const arr = document.getElementById("kwInput").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (arr.length) saveKey("bh27_keywords", arr);
+      closeModal();
+      render();
+    };
+  }
+
+  function openAddCategoryModal() {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">보드 카테고리 추가</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">카테고리 이름</label>
+        <input class="input" id="catName" placeholder="예: 건강, 취향, 공간">
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="catSave" type="button">추가</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("catSave").onclick = () => {
+      const name = document.getElementById("catName").value.trim();
+      if (!name) return;
+      const cats = loadKey("bh27_categories", DEFAULT_CATEGORIES);
+      if (!cats.includes(name)) {
+        cats.push(name);
+        saveKey("bh27_categories", cats);
+      }
+      visionFilter = name;
+      closeModal();
+      renderVision();
+    };
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 560;
+          let w = img.width;
+          let h = img.height;
+          if (w > max || h > max) {
+            if (w >= h) { h = Math.round((h * max) / w); w = max; }
+            else { w = Math.round((w * max) / h); h = max; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function openAddVisionModal() {
+    let uploadedDataUrl = "";
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">비전 보드에 사진 붙이기</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">사진 선택 (앨범 / 카메라)</label>
+        <input class="input" id="visFile" type="file" accept="image/*">
+      </div>
+      <div class="field">
+        <label class="field-label">짧은 캡션 (선택)</label>
+        <input class="input" id="visTitle" placeholder="예: My morning routine ♡">
+      </div>
+      <div class="field">
+        <label class="field-label">원하는 감정 · 메모 (선택)</label>
+        <textarea class="textarea" id="visNote" placeholder="이 사진 속 내가 느끼는 감정이나 구체적인 모습"></textarea>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="visSave" type="button">보드에 붙이기</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("visFile").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (f) uploadedDataUrl = await compressImage(f);
+    };
+    document.getElementById("visSave").onclick = () => {
+      if (!uploadedDataUrl) return;
+      const list = loadKey("bh27_visions", DEFAULT_VISIONS);
+      const tilts = [-2.0, -1.2, 1.4, 2.0, -1.6, 1.1];
+      list.unshift({
+        id: "v" + Date.now(),
+        kind: "photo",
+        title: document.getElementById("visTitle").value.trim(),
+        category: "Main",
+        img: uploadedDataUrl,
+        note: document.getElementById("visNote").value.trim(),
+        tilt: tilts[list.length % tilts.length]
+      });
+      saveKey("bh27_visions", list);
+      closeModal();
+      setTab("vision");
+    };
+  }
+
+  function openAddNoteStickerModal() {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">메모지 스티커 붙이기</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">제목 (선택)</label>
+        <input class="input" id="noteTitle" placeholder="예: 2027 Checklist">
+      </div>
+      <div class="field">
+        <label class="field-label">메모 내용</label>
+        <textarea class="textarea" id="noteBody" placeholder="□ Financial freedom&#10;□ Travel the world"></textarea>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="noteSave" type="button">붙이기</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("noteSave").onclick = () => {
+      const body = document.getElementById("noteBody").value.trim();
+      if (!body) return;
+      const list = loadKey("bh27_visions", DEFAULT_VISIONS);
+      const tilts = [-1.5, 1.5, -1.0, 1.8];
+      list.unshift({
+        id: "v" + Date.now(),
+        kind: "note",
+        title: document.getElementById("noteTitle").value.trim(),
+        category: "Main",
+        note: body,
+        tilt: tilts[list.length % tilts.length]
+      });
+      saveKey("bh27_visions", list);
+      closeModal();
+      setTab("vision");
+    };
+  }
+
+  function openVisionDetail(id) {
+    const v = loadKey("bh27_visions", DEFAULT_VISIONS).find((x) => x.id === id);
+    if (!v) return;
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">${esc(v.title || "비전 카드")}</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      ${v.kind !== "note" && v.img ? `<img class="detail-img" src="${esc(v.img)}" alt="${esc(v.title)}">` : ""}
+      <p style="font-size:12.5px;color:var(--ink);margin:4px 0 0;white-space:pre-wrap;">${esc(v.note || "이 순간이 이미 내 삶에 자연스럽게 자리 잡았다.")}</p>
+      <div class="row-actions">
+        <button class="btn-danger" id="visDel" type="button">보드에서 떼기</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("visDel").onclick = () => {
+      const next = loadKey("bh27_visions", DEFAULT_VISIONS).filter((x) => x.id !== id);
+      saveKey("bh27_visions", next);
+      closeModal();
+      render();
+    };
+  }
+
+  function openAddJournalModal() {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">매니페스팅 일기 쓰기</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">기록 유형</label>
+        <select class="select" id="jType">
+          <option value="Evidence">Evidence (작은 증거 수집)</option>
+          <option value="Scripting">Scripting (이미 이루어진 미래 일기)</option>
+          <option value="감사·감정">감사·감정 일기</option>
+          <option value="월간 회고">월간 회고 (Monthly Reflection)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">제목</label>
+        <input class="input" id="jTitle" placeholder="오늘의 작은 증거 또는 미래의 한 장면">
+      </div>
+      <div class="field">
+        <label class="field-label">내용</label>
+        <textarea class="textarea" id="jBody" placeholder="이미 이루어진 것처럼 현재형이나 과거형으로 써보세요."></textarea>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="jSave" type="button">저장하기</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("jSave").onclick = () => {
+      const title = document.getElementById("jTitle").value.trim();
+      const body = document.getElementById("jBody").value.trim();
+      if (!title && !body) return;
+      const list = loadKey("bh27_journals", DEFAULT_JOURNALS);
+      list.push({
+        id: "j" + Date.now(),
+        type: document.getElementById("jType").value,
+        date: todayStr(),
+        title: title || "오늘의 기록",
+        body
+      });
+      saveKey("bh27_journals", list);
+      closeModal();
+      setTab("journal");
+    };
+  }
+
+  function openFutureSelfModal() {
+    const fs = loadKey("bh27_future_self", DEFAULT_FUTURE_SELF);
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">2027년의 나 수정</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">2027년의 나는 어떤 사람인가요?</label>
+        <textarea class="textarea" id="fsPersona">${esc(fs.persona)}</textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">이상적인 하루 (Ideal Day)</label>
+        <textarea class="textarea" id="fsDay">${esc(fs.idealDay)}</textarea>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="fsSave" type="button">저장</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("fsSave").onclick = () => {
+      saveKey("bh27_future_self", {
+        persona: document.getElementById("fsPersona").value.trim(),
+        idealDay: document.getElementById("fsDay").value.trim()
+      });
+      closeModal();
+      renderFuture();
+    };
+  }
+
+  function openAddCapsuleModal() {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">미래 편지 (Time Capsule)</h3>
+        <button class="mini-pill-btn" id="mClose" type="button">닫기</button>
+      </div>
+      <div class="field">
+        <label class="field-label">열리는 날짜</label>
+        <input class="input" id="capDate" type="date" value="2027-03-01">
+      </div>
+      <div class="field">
+        <label class="field-label">편지 제목</label>
+        <input class="input" id="capTitle" placeholder="예: 봄을 맞은 나에게">
+      </div>
+      <div class="field">
+        <label class="field-label">편지 내용</label>
+        <textarea class="textarea" id="capBody" placeholder="미래의 나에게 보내고 싶은 말을 적어주세요."></textarea>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="capSave" type="button">봉인하기</button>
+      </div>
+    `);
+    document.getElementById("mClose").onclick = closeModal;
+    document.getElementById("capSave").onclick = () => {
+      const title = document.getElementById("capTitle").value.trim();
+      const body = document.getElementById("capBody").value.trim();
+      const openDate = document.getElementById("capDate").value || "2027-01-01";
+      if (!title && !body) return;
+      const list = loadKey("bh27_capsules", DEFAULT_CAPSULES);
+      list.push({
+        id: "c" + Date.now(),
+        title: title || "미래의 나에게",
+        openDate,
+        body,
+        forceOpened: false
+      });
+      saveKey("bh27_capsules", list);
+      closeModal();
+      setTab("future");
+    };
+  }
+
+  headerAddBtn.onclick = () => {
+    if (currentTab === "vision") openAddVisionModal();
+    else if (currentTab === "future") openAddCapsuleModal();
+    else openAddJournalModal();
+  };
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.onclick = () => setTab(btn.dataset.tab);
+  });
+
+  setTab(currentTab);
+})();
+</script>
+</body>
+</html>
