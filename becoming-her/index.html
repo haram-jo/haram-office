@@ -203,6 +203,53 @@
     font-family: inherit;
   }
 
+  /* Direction & brand declaration */
+  .decl-mark {
+    font-family: var(--font-serif);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+  }
+
+  .decl-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+  }
+
+  .decl-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .decl-item {
+    padding: 9px 0;
+  }
+
+  .decl-item:first-child {
+    padding-top: 0;
+  }
+
+  .decl-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .decl-item + .decl-item {
+    border-top: 1px solid rgba(43, 41, 38, 0.07);
+  }
+
+  .decl-text {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    word-break: keep-all;
+    color: var(--ink-muted);
+  }
+
   .home-two-col {
     display: flex;
     flex-direction: column;
@@ -836,6 +883,13 @@
     }
   ];
 
+  const DECLARATIONS = [
+    { text: "나는 이미 내가 원하는 곳에서 자유롭게 일하는 디지털 노마드다." },
+    { text: "나는 원하는 곳에 머물며 가볍고 자유롭게 일하는 풍요로운 삶을 매일 누리고 있다." },
+    { text: "나는 내 삶의 방향을 온전히 믿고, 나아갈 때마다 모든 일이 가장 좋은 타이밍에 이루어진다." },
+    { text: "내가 만든 나만의 브랜드와 가치가 나를 넉넉히 먹여 살리고, 더 큰 자유와 풍요가 자연스럽게 흘러들어온다." }
+  ];
+
   const DEFAULT_KEYWORDS = ["평온한 성장", "경제적 풍요", "나다운 하루", "단단한 마음"];
 
   const DEFAULT_CATEGORIES = ["Main", "라이프", "커리어", "관계", "여행"];
@@ -1040,6 +1094,20 @@
         </div>
         <p class="affirmation-en">${esc(aff.en)}</p>
         <p class="affirmation-ko">${esc(aff.ko)}</p>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">나의 방향 · 브랜드 선언</h2>
+        <span class="decl-mark">2027</span>
+      </div>
+      <div class="decl-card">
+        <ul class="decl-list">
+          ${DECLARATIONS.map((d) => `
+            <li class="decl-item">
+              <p class="decl-text">${esc(d.text)}</p>
+            </li>
+          `).join("")}
+        </ul>
       </div>
 
       <div class="home-two-col">
