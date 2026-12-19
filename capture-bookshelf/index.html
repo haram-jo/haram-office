@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="캡처 책장">
 <meta name="theme-color" content="#FFF6DC">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-<link rel="manifest" href="manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
+<link rel="manifest" href="manifest.json?v=4">
 <style>
   :root{
     --bg:#FFF6DC;
@@ -21,7 +21,6 @@
     --line:#EFE3C6;
     --btn:#111111;
     --btn-ink:#FFFFFF;
-    --input:#FFFFFF;
     --danger:#C4442F;
   }
   @media (prefers-color-scheme: dark){
@@ -33,7 +32,6 @@
       --line:#2A271E;
       --btn:#F3F3F3;
       --btn-ink:#111111;
-      --input:#1F1C14;
     }
   }
   *{box-sizing:border-box}
@@ -43,7 +41,7 @@
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 40px);
+    padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 100px);
   }
   .wrap{max-width:460px;margin:0 auto}
   @media (min-width:700px){
@@ -51,20 +49,9 @@
   }
 
   .kicker{margin:0 0 6px;font-size:11.5px;color:var(--muted);letter-spacing:.01em}
-  header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
   h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.3px}
-  .head-right{display:flex;align-items:center;gap:10px}
   .count{font-size:12px;color:var(--muted)}
-  .add-btn{
-    appearance:none;-webkit-appearance:none;position:relative;
-    border:1px solid var(--line);background:transparent;color:var(--ink);
-    font:inherit;font-size:12px;font-weight:600;letter-spacing:-.1px;
-    height:32px;padding:0 11px;border-radius:999px;cursor:pointer;
-    display:inline-flex;align-items:center;justify-content:center;
-    transition:background .15s,border-color .15s;
-  }
-  .add-btn::after{content:"";position:absolute;inset:-6px}
-  .add-btn:active{background:var(--line)}
 
   .list{margin:20px 0 0}
   .book{
@@ -90,7 +77,7 @@
     appearance:none;-webkit-appearance:none;position:relative;align-self:center;
     border:0;background:transparent;color:var(--muted);
     font:inherit;font-size:17px;line-height:1;width:30px;height:36px;border-radius:8px;
-    cursor:pointer;opacity:.5;display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;opacity:.45;display:inline-flex;align-items:center;justify-content:center;
     transition:opacity .15s,background .15s,color .15s;
   }
   .del::after{content:"";position:absolute;inset:-6px}
@@ -99,6 +86,18 @@
   .empty{margin:30px 0;text-align:center;font-size:13px;color:var(--muted)}
 
   .foot{margin-top:24px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+
+  .add{
+    position:fixed;left:0;right:0;bottom:0;
+    padding:14px 20px calc(env(safe-area-inset-bottom) + 12px);
+    background:linear-gradient(to top,var(--bg) 65%,var(--bg-fade));
+  }
+  .add a{
+    display:flex;align-items:center;justify-content:center;
+    max-width:460px;margin:0 auto;background:var(--btn);color:var(--btn-ink);
+    text-decoration:none;font-size:14px;font-weight:600;padding:14px;border-radius:12px;
+  }
+  @media (min-width:700px){ html[data-wide] .add a{max-width:640px} }
 
   .overlay{
     position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.32);
@@ -112,45 +111,7 @@
     animation:pop .18s ease-out;
   }
   @keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
-  .sheet h2{margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.2px}
-  .field{display:block;margin:0 0 12px}
-  .lbl{display:block;font-size:11.5px;color:var(--muted);margin:0 0 6px}
-  .opt{font-size:10.5px;margin-left:3px}
-  .field input{
-    width:100%;height:44px;border:1px solid var(--line);border-radius:11px;
-    background:var(--input);color:var(--ink);font:inherit;font-size:15px;
-    padding:0 12px;outline:none;-webkit-appearance:none;
-  }
-  .field input:focus{border-color:var(--ink)}
-  .field input::placeholder{color:var(--muted);opacity:.65}
-  .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-  .pick-btn{
-    width:100%;height:50px;border:1.5px dashed var(--line);border-radius:12px;
-    background:var(--input);color:var(--ink);font:inherit;font-size:14px;font-weight:600;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
-    transition:background .15s,border-color .15s;
-  }
-  .pick-btn:active{background:var(--line)}
-  .pick-preview{
-    display:flex;align-items:center;gap:12px;padding:10px;
-    border:1px solid var(--line);border-radius:12px;background:var(--input);
-  }
-  .pick-preview[hidden]{display:none}
-  .pick-preview img{
-    width:52px;height:80px;object-fit:cover;border-radius:7px;border:1px solid var(--line);
-    flex-shrink:0;background:#fff;
-  }
-  .pick-meta{flex:1;min-width:0}
-  .pick-meta p{margin:0;font-size:12.5px;font-weight:600;color:var(--ink)}
-  .pick-meta span{display:block;margin-top:3px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pick-actions{display:flex;flex-direction:column;gap:5px}
-  .pick-actions button{
-    border:1px solid var(--line);background:transparent;color:var(--ink);
-    font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;
-  }
-  .pick-actions button.rm{color:var(--muted)}
-  .form-msg{margin:2px 0 0;font-size:12px;color:var(--danger);line-height:1.5}
-  .form-msg:empty{display:none}
+  .sheet h2{margin:0 0 12px;font-size:16px;font-weight:700;letter-spacing:-.2px}
   .del-name{margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all}
   .del-note{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
   .sheet-actions{display:flex;gap:8px;margin-top:16px}
@@ -160,15 +121,11 @@
   }
   .ghost{background:transparent;border-color:var(--line);color:var(--ink)}
   .ghost:active{background:var(--line)}
-  .primary{background:var(--btn);color:var(--btn-ink)}
-  .primary:disabled{opacity:.45;cursor:default}
   .danger{background:var(--danger);color:#fff}
   .danger:disabled{opacity:.45;cursor:default}
 
-  button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
   .toast{
-    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);
     z-index:60;background:var(--btn);color:var(--btn-ink);font-size:12.5px;font-weight:500;
     padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;
     opacity:0;transition:opacity .25s;
@@ -182,50 +139,16 @@
   <p class="kicker">갤러리에 캡처만 해둔 책 모아보기</p>
   <header>
     <h1>캡처 책장</h1>
-    <div class="head-right">
-      <span class="count" id="count">10권</span>
-      <button class="add-btn" id="addBtn" type="button">+ 추가</button>
-    </div>
+    <span class="count" id="count">10권</span>
   </header>
 
   <div class="list" id="list"></div>
 
-  <p class="foot">Supabase DB에 저장돼서 앱을 지워도 그대로 남아요</p>
+  <p class="foot">스크린샷을 보내면 제목·지은이를 뽑아 Supabase DB에 담아둘게요</p>
 </div>
 
-<div class="overlay" id="addOverlay" hidden>
-  <form class="sheet" id="addForm" novalidate autocomplete="off">
-    <h2>책 추가</h2>
-    <div class="field">
-      <span class="lbl">캡처 사진<span class="opt">선택</span></span>
-      <input id="fFile" class="file-input" type="file" accept="image/*">
-      <button type="button" class="pick-btn" id="pickBtn">📷 앨범에서 캡처 사진 첨부</button>
-      <div class="pick-preview" id="pickPreview" hidden>
-        <img id="pickImg" alt="선택한 캡처 미리보기">
-        <div class="pick-meta">
-          <p>사진 첨부됨</p>
-          <span id="pickName"></span>
-        </div>
-        <div class="pick-actions">
-          <button type="button" id="pickChange">바꾸기</button>
-          <button type="button" class="rm" id="pickClear">빼기</button>
-        </div>
-      </div>
-    </div>
-    <label class="field">
-      <span class="lbl">제목<span class="opt">사진만 첨부하면 비워도 돼요</span></span>
-      <input id="fTitle" type="text" maxlength="120" placeholder="《책 제목》">
-    </label>
-    <label class="field">
-      <span class="lbl">지은이</span>
-      <input id="fAuthor" type="text" maxlength="80" placeholder="작가 이름">
-    </label>
-    <p class="form-msg" id="addMsg"></p>
-    <div class="sheet-actions">
-      <button type="button" class="ghost" id="addCancel">취소</button>
-      <button type="submit" class="primary" id="addSubmit">저장</button>
-    </div>
-  </form>
+<div class="add">
+  <a id="sendLink" href="pickle://mini-app?id=d8787591-5996-4c53-a899-80454e30f340">스크린샷 보내서 담기</a>
 </div>
 
 <div class="overlay" id="delOverlay" hidden>
@@ -248,7 +171,6 @@
 
   var SB_URL = "https://icrsqnjbzkwtutjholxt.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljcnNxbmpiemt3dHV0amhvbHh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTM3MDQsImV4cCI6MjExMTU4OTcwNH0.nFBzpTtNcJ4VOEO7MTul8LEU0Cl80tQts4GhTVgvfHo";
-  var SB_BUCKET = "universe-images";
   var CACHE_KEY = "capture-bookshelf.books.v1";
   var COVER_BASE = "https://haram-jo.github.io/haram-office/capture-bookshelf/";
 
@@ -320,7 +242,7 @@
   function render(){
     countEl.textContent = state.books.length + "권";
     if (!state.books.length){
-      listEl.innerHTML = '<p class="empty">아직 담긴 책이 없어요. 오른쪽 위 + 추가로 담아보세요.</p>';
+      listEl.innerHTML = '<p class="empty">아직 담긴 책이 없어요. 아래 버튼으로 캡처를 보내보세요.</p>';
       return;
     }
     listEl.innerHTML = state.books.map(function(b){
@@ -333,7 +255,6 @@
         '</div>' + action + '</div>';
     }).join("");
 
-    // show placeholder if a cover image fails to load
     Array.prototype.forEach.call(listEl.querySelectorAll("img.shot"), function(img){
       img.addEventListener("error", function(){
         img.style.display = "none";
@@ -366,7 +287,6 @@
     });
   }
 
-  /* toast */
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
   function toast(msg){
@@ -377,181 +297,8 @@
     toastTimer = setTimeout(function(){
       toastEl.classList.remove("show");
       setTimeout(function(){ toastEl.hidden = true; }, 260);
-    }, 2200);
+    }, 2400);
   }
-
-  /* ── add dialog ── */
-  var addOverlay = document.getElementById("addOverlay");
-  var addForm = document.getElementById("addForm");
-  var fTitle = document.getElementById("fTitle");
-  var fAuthor = document.getElementById("fAuthor");
-  var fFile = document.getElementById("fFile");
-  var pickBtn = document.getElementById("pickBtn");
-  var pickPreview = document.getElementById("pickPreview");
-  var pickImg = document.getElementById("pickImg");
-  var pickName = document.getElementById("pickName");
-  var pickChange = document.getElementById("pickChange");
-  var pickClear = document.getElementById("pickClear");
-  var addMsg = document.getElementById("addMsg");
-  var addSubmit = document.getElementById("addSubmit");
-  var addBtn = document.getElementById("addBtn");
-  var addCancel = document.getElementById("addCancel");
-  var adding = false;
-  var pickedBlob = null;
-  var pickedUrl = null;
-
-  function clearPicked(){
-    pickedBlob = null;
-    if (pickedUrl){ try { URL.revokeObjectURL(pickedUrl); } catch (e) {} pickedUrl = null; }
-    fFile.value = "";
-    pickImg.removeAttribute("src");
-    pickName.textContent = "";
-    pickPreview.hidden = true;
-    pickBtn.hidden = false;
-  }
-
-  function resizeImage(file){
-    return new Promise(function(resolve, reject){
-      var reader = new FileReader();
-      reader.onerror = function(){ reject(new Error("read")); };
-      reader.onload = function(){
-        var img = new Image();
-        img.onerror = function(){ reject(new Error("img")); };
-        img.onload = function(){
-          var max = 1200, w = img.width, h = img.height;
-          if (w > max || h > max){
-            var s = Math.min(max / w, max / h);
-            w = Math.round(w * s);
-            h = Math.round(h * s);
-          }
-          var cv = document.createElement("canvas");
-          cv.width = w; cv.height = h;
-          cv.getContext("2d").drawImage(img, 0, 0, w, h);
-          if (cv.toBlob){
-            cv.toBlob(function(blob){
-              if (blob) resolve(blob); else resolve(file);
-            }, "image/jpeg", 0.85);
-          } else {
-            resolve(file);
-          }
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function uploadBookImage(blob){
-    var ext = blob && blob.type === "image/png" ? "png" : "jpg";
-    var name = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
-    var path = "books/" + name;
-    return fetch(SB_URL + "/storage/v1/object/" + SB_BUCKET + "/" + path, {
-      method: "POST",
-      headers: {
-        "apikey": SB_KEY,
-        "Authorization": "Bearer " + SB_KEY,
-        "Content-Type": (blob && blob.type) || "image/jpeg",
-        "x-upsert": "true"
-      },
-      body: blob
-    }).then(function(r){
-      if (!r.ok) throw new Error("Upload HTTP " + r.status);
-      return SB_URL + "/storage/v1/object/public/" + SB_BUCKET + "/" + path;
-    });
-  }
-
-  function openPicker(){ fFile.click(); }
-  pickBtn.addEventListener("click", openPicker);
-  pickChange.addEventListener("click", openPicker);
-  pickClear.addEventListener("click", clearPicked);
-
-  fFile.addEventListener("change", function(){
-    var file = fFile.files && fFile.files[0];
-    if (!file) return;
-    addMsg.textContent = "";
-    pickBtn.textContent = "사진 준비 중…";
-    resizeImage(file).then(function(blob){
-      if (pickedUrl){ try { URL.revokeObjectURL(pickedUrl); } catch (e) {} }
-      pickedBlob = blob;
-      pickedUrl = URL.createObjectURL(blob);
-      pickImg.src = pickedUrl;
-      pickName.textContent = file.name || "캡처 이미지";
-      pickBtn.hidden = true;
-      pickBtn.textContent = "📷 앨범에서 캡처 사진 첨부";
-      pickPreview.hidden = false;
-    }).catch(function(){
-      pickBtn.textContent = "📷 앨범에서 캡처 사진 첨부";
-      addMsg.textContent = "사진을 불러오지 못했어요. 다른 사진으로 시도해 주세요.";
-    });
-  });
-
-  function openAdd(){
-    addMsg.textContent = "";
-    addForm.reset();
-    clearPicked();
-    addOverlay.hidden = false;
-  }
-  function closeAdd(){
-    if (adding) return;
-    clearPicked();
-    addOverlay.hidden = true;
-  }
-
-  addBtn.addEventListener("click", openAdd);
-  addCancel.addEventListener("click", closeAdd);
-  addOverlay.addEventListener("click", function(e){ if (e.target === addOverlay) closeAdd(); });
-
-  addForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (adding) return;
-    var rawTitle = fTitle.value.trim();
-    var author = fAuthor.value.trim();
-    if (!rawTitle && !pickedBlob){
-      addMsg.textContent = "캡처 사진을 첨부하거나 제목을 적어 주세요.";
-      return;
-    }
-    var title = rawTitle || "캡처한 책";
-    addMsg.textContent = "";
-
-    var maxOrder = state.books.reduce(function(m, b){ return Math.max(m, Number(b.sort_order) || 0); }, 0);
-
-    adding = true;
-    addSubmit.disabled = true;
-    addSubmit.textContent = pickedBlob ? "사진 올리는 중…" : "저장 중…";
-
-    var imgPromise = pickedBlob ? uploadBookImage(pickedBlob) : Promise.resolve("");
-    imgPromise.then(function(imgUrl){
-      addSubmit.textContent = "저장 중…";
-      var row = { title: title, author: author, img_url: imgUrl, sort_order: maxOrder + 10 };
-      return fetch(SB_URL + "/rest/v1/books", {
-        method: "POST",
-        headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
-        body: JSON.stringify(row)
-      });
-    }).then(function(r){
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(function(data){
-      var saved = Array.isArray(data) ? data[0] : data;
-      if (!isRow(saved)) throw new Error("bad response");
-      var nb = normalize(saved);
-      state.books = [nb].concat(state.books.filter(function(b){ return b.id !== nb.id; })).sort(cmp);
-      writeCache(state.books);
-      render();
-      adding = false;
-      addSubmit.disabled = false;
-      addSubmit.textContent = "저장";
-      clearPicked();
-      addOverlay.hidden = true;
-      toast("책장에 담았어요");
-    }).catch(function(err){
-      console.warn("add failed", err);
-      adding = false;
-      addSubmit.disabled = false;
-      addSubmit.textContent = "저장";
-      addMsg.textContent = "지금은 저장할 수 없어요. 연결을 확인하고 다시 시도해 주세요.";
-    });
-  });
 
   /* ── delete confirm ── */
   var delOverlay = document.getElementById("delOverlay");
@@ -616,9 +363,7 @@
   });
 
   document.addEventListener("keydown", function(e){
-    if (e.key !== "Escape") return;
-    if (!addOverlay.hidden) closeAdd();
-    if (!delOverlay.hidden) closeDel();
+    if (e.key === "Escape" && !delOverlay.hidden) closeDel();
   });
 
   /* ── boot: show cache/fallback at once, then refresh from Supabase ── */
