@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="캡처 책장">
 <meta name="theme-color" content="#FFF6DC">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="manifest" href="manifest.json?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="manifest" href="manifest.json?v=3">
 <style>
   :root{
     --bg:#FFF6DC;
@@ -123,6 +123,32 @@
   }
   .field input:focus{border-color:var(--ink)}
   .field input::placeholder{color:var(--muted);opacity:.65}
+  .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .pick-btn{
+    width:100%;height:50px;border:1.5px dashed var(--line);border-radius:12px;
+    background:var(--input);color:var(--ink);font:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:background .15s,border-color .15s;
+  }
+  .pick-btn:active{background:var(--line)}
+  .pick-preview{
+    display:flex;align-items:center;gap:12px;padding:10px;
+    border:1px solid var(--line);border-radius:12px;background:var(--input);
+  }
+  .pick-preview[hidden]{display:none}
+  .pick-preview img{
+    width:52px;height:80px;object-fit:cover;border-radius:7px;border:1px solid var(--line);
+    flex-shrink:0;background:#fff;
+  }
+  .pick-meta{flex:1;min-width:0}
+  .pick-meta p{margin:0;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .pick-meta span{display:block;margin-top:3px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pick-actions{display:flex;flex-direction:column;gap:5px}
+  .pick-actions button{
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;
+  }
+  .pick-actions button.rm{color:var(--muted)}
   .form-msg{margin:2px 0 0;font-size:12px;color:var(--danger);line-height:1.5}
   .form-msg:empty{display:none}
   .del-name{margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all}
@@ -170,17 +196,29 @@
 <div class="overlay" id="addOverlay" hidden>
   <form class="sheet" id="addForm" novalidate autocomplete="off">
     <h2>책 추가</h2>
+    <div class="field">
+      <span class="lbl">캡처 사진<span class="opt">선택</span></span>
+      <input id="fFile" class="file-input" type="file" accept="image/*">
+      <button type="button" class="pick-btn" id="pickBtn">📷 앨범에서 캡처 사진 첨부</button>
+      <div class="pick-preview" id="pickPreview" hidden>
+        <img id="pickImg" alt="선택한 캡처 미리보기">
+        <div class="pick-meta">
+          <p>사진 첨부됨</p>
+          <span id="pickName"></span>
+        </div>
+        <div class="pick-actions">
+          <button type="button" id="pickChange">바꾸기</button>
+          <button type="button" class="rm" id="pickClear">빼기</button>
+        </div>
+      </div>
+    </div>
     <label class="field">
-      <span class="lbl">제목</span>
-      <input id="fTitle" type="text" maxlength="120" placeholder="《책 제목》" required>
+      <span class="lbl">제목<span class="opt">사진만 첨부하면 비워도 돼요</span></span>
+      <input id="fTitle" type="text" maxlength="120" placeholder="《책 제목》">
     </label>
     <label class="field">
       <span class="lbl">지은이</span>
       <input id="fAuthor" type="text" maxlength="80" placeholder="작가 이름">
-    </label>
-    <label class="field">
-      <span class="lbl">이미지 URL<span class="opt">선택</span></span>
-      <input id="fImg" type="url" inputmode="url" maxlength="500" placeholder="https://...">
     </label>
     <p class="form-msg" id="addMsg"></p>
     <div class="sheet-actions">
@@ -210,6 +248,7 @@
 
   var SB_URL = "https://icrsqnjbzkwtutjholxt.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljcnNxbmpiemt3dHV0amhvbHh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTM3MDQsImV4cCI6MjExMTU4OTcwNH0.nFBzpTtNcJ4VOEO7MTul8LEU0Cl80tQts4GhTVgvfHo";
+  var SB_BUCKET = "universe-images";
   var CACHE_KEY = "capture-bookshelf.books.v1";
   var COVER_BASE = "https://haram-jo.github.io/haram-office/capture-bookshelf/";
 
@@ -346,21 +385,115 @@
   var addForm = document.getElementById("addForm");
   var fTitle = document.getElementById("fTitle");
   var fAuthor = document.getElementById("fAuthor");
-  var fImg = document.getElementById("fImg");
+  var fFile = document.getElementById("fFile");
+  var pickBtn = document.getElementById("pickBtn");
+  var pickPreview = document.getElementById("pickPreview");
+  var pickImg = document.getElementById("pickImg");
+  var pickName = document.getElementById("pickName");
+  var pickChange = document.getElementById("pickChange");
+  var pickClear = document.getElementById("pickClear");
   var addMsg = document.getElementById("addMsg");
   var addSubmit = document.getElementById("addSubmit");
   var addBtn = document.getElementById("addBtn");
   var addCancel = document.getElementById("addCancel");
   var adding = false;
+  var pickedBlob = null;
+  var pickedUrl = null;
+
+  function clearPicked(){
+    pickedBlob = null;
+    if (pickedUrl){ try { URL.revokeObjectURL(pickedUrl); } catch (e) {} pickedUrl = null; }
+    fFile.value = "";
+    pickImg.removeAttribute("src");
+    pickName.textContent = "";
+    pickPreview.hidden = true;
+    pickBtn.hidden = false;
+  }
+
+  function resizeImage(file){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onerror = function(){ reject(new Error("read")); };
+      reader.onload = function(){
+        var img = new Image();
+        img.onerror = function(){ reject(new Error("img")); };
+        img.onload = function(){
+          var max = 1200, w = img.width, h = img.height;
+          if (w > max || h > max){
+            var s = Math.min(max / w, max / h);
+            w = Math.round(w * s);
+            h = Math.round(h * s);
+          }
+          var cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          if (cv.toBlob){
+            cv.toBlob(function(blob){
+              if (blob) resolve(blob); else resolve(file);
+            }, "image/jpeg", 0.85);
+          } else {
+            resolve(file);
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function uploadBookImage(blob){
+    var ext = blob && blob.type === "image/png" ? "png" : "jpg";
+    var name = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+    var path = "books/" + name;
+    return fetch(SB_URL + "/storage/v1/object/" + SB_BUCKET + "/" + path, {
+      method: "POST",
+      headers: {
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY,
+        "Content-Type": (blob && blob.type) || "image/jpeg",
+        "x-upsert": "true"
+      },
+      body: blob
+    }).then(function(r){
+      if (!r.ok) throw new Error("Upload HTTP " + r.status);
+      return SB_URL + "/storage/v1/object/public/" + SB_BUCKET + "/" + path;
+    });
+  }
+
+  function openPicker(){ fFile.click(); }
+  pickBtn.addEventListener("click", openPicker);
+  pickChange.addEventListener("click", openPicker);
+  pickClear.addEventListener("click", clearPicked);
+
+  fFile.addEventListener("change", function(){
+    var file = fFile.files && fFile.files[0];
+    if (!file) return;
+    addMsg.textContent = "";
+    pickBtn.textContent = "사진 준비 중…";
+    resizeImage(file).then(function(blob){
+      if (pickedUrl){ try { URL.revokeObjectURL(pickedUrl); } catch (e) {} }
+      pickedBlob = blob;
+      pickedUrl = URL.createObjectURL(blob);
+      pickImg.src = pickedUrl;
+      pickName.textContent = file.name || "캡처 이미지";
+      pickBtn.hidden = true;
+      pickBtn.textContent = "📷 앨범에서 캡처 사진 첨부";
+      pickPreview.hidden = false;
+    }).catch(function(){
+      pickBtn.textContent = "📷 앨범에서 캡처 사진 첨부";
+      addMsg.textContent = "사진을 불러오지 못했어요. 다른 사진으로 시도해 주세요.";
+    });
+  });
 
   function openAdd(){
     addMsg.textContent = "";
     addForm.reset();
+    clearPicked();
     addOverlay.hidden = false;
-    setTimeout(function(){ try { fTitle.focus(); } catch (e) {} }, 30);
   }
   function closeAdd(){
     if (adding) return;
+    clearPicked();
     addOverlay.hidden = true;
   }
 
@@ -371,24 +504,30 @@
   addForm.addEventListener("submit", function(e){
     e.preventDefault();
     if (adding) return;
-    var title = fTitle.value.trim();
+    var rawTitle = fTitle.value.trim();
     var author = fAuthor.value.trim();
-    var img = fImg.value.trim();
-    if (!title){ addMsg.textContent = "제목을 적어 주세요."; fTitle.focus(); return; }
-    if (img && !isHttpUrl(img)){ addMsg.textContent = "이미지 URL은 https:// 로 시작해야 해요."; fImg.focus(); return; }
+    if (!rawTitle && !pickedBlob){
+      addMsg.textContent = "캡처 사진을 첨부하거나 제목을 적어 주세요.";
+      return;
+    }
+    var title = rawTitle || "캡처한 책";
     addMsg.textContent = "";
 
     var maxOrder = state.books.reduce(function(m, b){ return Math.max(m, Number(b.sort_order) || 0); }, 0);
-    var row = { title: title, author: author, img_url: img, sort_order: maxOrder + 10 };
 
     adding = true;
     addSubmit.disabled = true;
-    addSubmit.textContent = "저장 중…";
+    addSubmit.textContent = pickedBlob ? "사진 올리는 중…" : "저장 중…";
 
-    fetch(SB_URL + "/rest/v1/books", {
-      method: "POST",
-      headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
-      body: JSON.stringify(row)
+    var imgPromise = pickedBlob ? uploadBookImage(pickedBlob) : Promise.resolve("");
+    imgPromise.then(function(imgUrl){
+      addSubmit.textContent = "저장 중…";
+      var row = { title: title, author: author, img_url: imgUrl, sort_order: maxOrder + 10 };
+      return fetch(SB_URL + "/rest/v1/books", {
+        method: "POST",
+        headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+        body: JSON.stringify(row)
+      });
     }).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -402,6 +541,7 @@
       adding = false;
       addSubmit.disabled = false;
       addSubmit.textContent = "저장";
+      clearPicked();
       addOverlay.hidden = true;
       toast("책장에 담았어요");
     }).catch(function(err){
