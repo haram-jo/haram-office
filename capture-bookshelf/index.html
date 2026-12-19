@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="캡처 책장">
 <meta name="theme-color" content="#FFF6DC">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=1">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1">
-<link rel="manifest" href="manifest.json?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="manifest" href="manifest.json?v=2">
 <style>
   :root{
     --bg:#FFF6DC;
@@ -21,6 +21,8 @@
     --line:#EFE3C6;
     --btn:#111111;
     --btn-ink:#FFFFFF;
+    --input:#FFFFFF;
+    --danger:#C4442F;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -31,6 +33,7 @@
       --line:#2A271E;
       --btn:#F3F3F3;
       --btn-ink:#111111;
+      --input:#1F1C14;
     }
   }
   *{box-sizing:border-box}
@@ -48,24 +51,104 @@
   }
 
   .kicker{margin:0 0 6px;font-size:11.5px;color:var(--muted);letter-spacing:.01em}
-  header{display:flex;align-items:baseline;justify-content:space-between}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px}
   h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.3px}
+  .head-right{display:flex;align-items:center;gap:10px}
   .count{font-size:12px;color:var(--muted)}
+  .add-btn{
+    appearance:none;-webkit-appearance:none;position:relative;
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;font-size:12px;font-weight:600;letter-spacing:-.1px;
+    height:32px;padding:0 11px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .15s,border-color .15s;
+  }
+  .add-btn::after{content:"";position:absolute;inset:-6px}
+  .add-btn:active{background:var(--line)}
 
   .list{margin:20px 0 0}
   .book{
-    display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;
+    display:grid;grid-template-columns:64px minmax(0,1fr) 30px;gap:14px;align-items:center;
     padding:12px 0;border-bottom:1px solid var(--line);
   }
   .book:first-child{padding-top:0}
-  .shot{
-    display:block;width:64px;height:106px;object-fit:cover;object-position:center;
-    border-radius:8px;border:1px solid var(--line);background:#fff;
+  .cover{
+    width:64px;height:106px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;overflow:hidden;position:relative;
   }
+  .shot{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#fff;
+  }
+  .noimg{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:10.5px;letter-spacing:-.1px;background:#fff;text-align:center;padding:0 4px;line-height:1.35;
+  }
+  .noimg[hidden]{display:none}
   .title{margin:0;font-size:15.5px;font-weight:600;letter-spacing:-.2px;line-height:1.38;word-break:keep-all}
   .author{margin:5px 0 0;font-size:12px;color:var(--muted)}
+  .del{
+    appearance:none;-webkit-appearance:none;position:relative;align-self:center;
+    border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:17px;line-height:1;width:30px;height:36px;border-radius:8px;
+    cursor:pointer;opacity:.5;display:inline-flex;align-items:center;justify-content:center;
+    transition:opacity .15s,background .15s,color .15s;
+  }
+  .del::after{content:"";position:absolute;inset:-6px}
+  .del:active{opacity:1;color:var(--ink);background:var(--line)}
+  .del-spacer{width:30px;height:1px}
+  .empty{margin:30px 0;text-align:center;font-size:13px;color:var(--muted)}
 
   .foot{margin-top:24px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+
+  .overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.32);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  @media (prefers-color-scheme: dark){ .overlay{background:rgba(0,0,0,.55)} }
+  .overlay[hidden]{display:none}
+  .sheet{
+    width:100%;max-width:380px;background:var(--bg);border:1px solid var(--line);
+    border-radius:18px;padding:20px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.18);
+    animation:pop .18s ease-out;
+  }
+  @keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .sheet h2{margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .field{display:block;margin:0 0 12px}
+  .lbl{display:block;font-size:11.5px;color:var(--muted);margin:0 0 6px}
+  .opt{font-size:10.5px;margin-left:3px}
+  .field input{
+    width:100%;height:44px;border:1px solid var(--line);border-radius:11px;
+    background:var(--input);color:var(--ink);font:inherit;font-size:15px;
+    padding:0 12px;outline:none;-webkit-appearance:none;
+  }
+  .field input:focus{border-color:var(--ink)}
+  .field input::placeholder{color:var(--muted);opacity:.65}
+  .form-msg{margin:2px 0 0;font-size:12px;color:var(--danger);line-height:1.5}
+  .form-msg:empty{display:none}
+  .del-name{margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all}
+  .del-note{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+  .sheet-actions{display:flex;gap:8px;margin-top:16px}
+  .sheet-actions button{
+    flex:1;height:46px;border-radius:12px;font:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;border:1px solid transparent;transition:opacity .15s,background .15s;
+  }
+  .ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .ghost:active{background:var(--line)}
+  .primary{background:var(--btn);color:var(--btn-ink)}
+  .primary:disabled{opacity:.45;cursor:default}
+  .danger{background:var(--danger);color:#fff}
+  .danger:disabled{opacity:.45;cursor:default}
+
+  button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);
+    z-index:60;background:var(--btn);color:var(--btn-ink);font-size:12.5px;font-weight:500;
+    padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;
+    opacity:0;transition:opacity .25s;
+  }
+  .toast.show{opacity:1}
+  .toast[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -73,37 +156,347 @@
   <p class="kicker">갤러리에 캡처만 해둔 책 모아보기</p>
   <header>
     <h1>캡처 책장</h1>
-    <span class="count" id="count">10권</span>
+    <div class="head-right">
+      <span class="count" id="count">10권</span>
+      <button class="add-btn" id="addBtn" type="button">+ 추가</button>
+    </div>
   </header>
 
   <div class="list" id="list"></div>
 
-  <p class="foot">새 책 스크린샷은 무무에게 보내면 담아둘게요</p>
+  <p class="foot">Supabase DB에 저장돼서 앱을 지워도 그대로 남아요</p>
 </div>
 
-<script>
-const ITEMS = [
-  { title:"《운이 좋아지는 도감》", author:"구와나 마사노리", img:"img/book9.jpg" },
-  { title:"《사이토 히토리의 어떻게 살 것인가》", author:"사이토 히토리", img:"img/book10.jpg" },
-  { title:"《깊은 강》", author:"엔도 슈사쿠", img:"img/book8.jpg" },
-  { title:"《물각유주》", author:"공백", img:"img/book6.jpg" },
-  { title:"《일간 이슬아 수필집》", author:"이슬아", img:"img/book7.jpg" },
-  { title:"《우리는 모두 내 안의 누군가와 싸우고 있다》", author:"김정규", img:"img/book1.jpg" },
-  { title:"《생의 한가운데》", author:"루이제 린저", img:"img/book2.jpg" },
-  { title:"《나의 라임 오렌지나무》", author:"J.M. 바스콘셀로스", img:"img/book3.jpg" },
-  { title:"《사람은 무엇으로 사는가》", author:"레프 톨스토이", img:"img/book4.jpg" },
-  { title:"《새의 선물》", author:"은희경", img:"img/book5.jpg" }
-];
-
-document.getElementById("count").textContent = ITEMS.length + "권";
-document.getElementById("list").innerHTML = ITEMS.map(it => `
-  <div class="book">
-    <img class="shot" src="${it.img}" alt="${it.title} 캡처">
-    <div>
-      <p class="title">${it.title}</p>
-      <p class="author">${it.author}</p>
+<div class="overlay" id="addOverlay" hidden>
+  <form class="sheet" id="addForm" novalidate autocomplete="off">
+    <h2>책 추가</h2>
+    <label class="field">
+      <span class="lbl">제목</span>
+      <input id="fTitle" type="text" maxlength="120" placeholder="《책 제목》" required>
+    </label>
+    <label class="field">
+      <span class="lbl">지은이</span>
+      <input id="fAuthor" type="text" maxlength="80" placeholder="작가 이름">
+    </label>
+    <label class="field">
+      <span class="lbl">이미지 URL<span class="opt">선택</span></span>
+      <input id="fImg" type="url" inputmode="url" maxlength="500" placeholder="https://...">
+    </label>
+    <p class="form-msg" id="addMsg"></p>
+    <div class="sheet-actions">
+      <button type="button" class="ghost" id="addCancel">취소</button>
+      <button type="submit" class="primary" id="addSubmit">저장</button>
     </div>
-  </div>`).join("");
+  </form>
+</div>
+
+<div class="overlay" id="delOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="delHeading">
+    <h2 id="delHeading">책 빼기</h2>
+    <p class="del-name" id="delName"></p>
+    <p class="del-note">책장에서 빼면 다시 되돌릴 수 없어요.</p>
+    <div class="sheet-actions">
+      <button type="button" class="ghost" id="delCancel">취소</button>
+      <button type="button" class="danger" id="delOk">빼기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SB_URL = "https://icrsqnjbzkwtutjholxt.supabase.co";
+  var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljcnNxbmpiemt3dHV0amhvbHh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTM3MDQsImV4cCI6MjExMTU4OTcwNH0.nFBzpTtNcJ4VOEO7MTul8LEU0Cl80tQts4GhTVgvfHo";
+  var CACHE_KEY = "capture-bookshelf.books.v1";
+  var COVER_BASE = "https://haram-jo.github.io/haram-office/capture-bookshelf/";
+
+  var FALLBACK = [
+    { title:"《운이 좋아지는 도감》", author:"구와나 마사노리", img:"img/book9.jpg" },
+    { title:"《사이토 히토리의 어떻게 살 것인가》", author:"사이토 히토리", img:"img/book10.jpg" },
+    { title:"《깊은 강》", author:"엔도 슈사쿠", img:"img/book8.jpg" },
+    { title:"《물각유주》", author:"공백", img:"img/book6.jpg" },
+    { title:"《일간 이슬아 수필집》", author:"이슬아", img:"img/book7.jpg" },
+    { title:"《우리는 모두 내 안의 누군가와 싸우고 있다》", author:"김정규", img:"img/book1.jpg" },
+    { title:"《생의 한가운데》", author:"루이제 린저", img:"img/book2.jpg" },
+    { title:"《나의 라임 오렌지나무》", author:"J.M. 바스콘셀로스", img:"img/book3.jpg" },
+    { title:"《사람은 무엇으로 사는가》", author:"레프 톨스토이", img:"img/book4.jpg" },
+    { title:"《새의 선물》", author:"은희경", img:"img/book5.jpg" }
+  ];
+
+  var state = { books: [] };
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+  function isHttpUrl(u){ return /^https?:\/\//i.test(String(u || "").trim()); }
+
+  function normalize(r){
+    return {
+      id: r.id ? String(r.id) : null,
+      title: typeof r.title === "string" ? r.title : "",
+      author: typeof r.author === "string" ? r.author : "",
+      img_url: typeof r.img_url === "string" ? r.img_url : "",
+      sort_order: Number(r.sort_order) || 0,
+      created_at: r.created_at ? String(r.created_at) : ""
+    };
+  }
+  function cmp(a, b){
+    if ((b.sort_order || 0) !== (a.sort_order || 0)) return (b.sort_order || 0) - (a.sort_order || 0);
+    return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+  }
+  function isRow(r){
+    return r && typeof r === "object" && r.id && typeof r.title === "string" && r.title.length > 0;
+  }
+
+  function readCache(){
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (raw === null) return null;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return null;
+      return arr.filter(isRow).map(normalize).sort(cmp);
+    } catch (e) { return null; }
+  }
+  function writeCache(books){
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(books)); } catch (e) {}
+  }
+
+  function coverHtml(b){
+    var title = esc(b.title);
+    var src = isHttpUrl(b.img_url) || /^img\//.test(b.img_url) ? esc(b.img_url.trim()) : "";
+    var img = src
+      ? '<img class="shot" src="' + src + '" alt="' + title + ' 캡처" loading="lazy">'
+      : "";
+    var ph = '<div class="noimg"' + (img ? ' hidden' : '') + '>표지 없음</div>';
+    return '<div class="cover">' + img + ph + '</div>';
+  }
+
+  function render(){
+    countEl.textContent = state.books.length + "권";
+    if (!state.books.length){
+      listEl.innerHTML = '<p class="empty">아직 담긴 책이 없어요. 오른쪽 위 + 추가로 담아보세요.</p>';
+      return;
+    }
+    listEl.innerHTML = state.books.map(function(b){
+      var action = b.id
+        ? '<button class="del" type="button" data-id="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 삭제">×</button>'
+        : '<span class="del-spacer" aria-hidden="true"></span>';
+      return '<div class="book">' + coverHtml(b) +
+        '<div><p class="title">' + esc(b.title) + '</p>' +
+        (b.author ? '<p class="author">' + esc(b.author) + '</p>' : '') +
+        '</div>' + action + '</div>';
+    }).join("");
+
+    // show placeholder if a cover image fails to load
+    Array.prototype.forEach.call(listEl.querySelectorAll("img.shot"), function(img){
+      img.addEventListener("error", function(){
+        img.style.display = "none";
+        var ph = img.nextElementSibling;
+        if (ph) ph.hidden = false;
+      });
+    });
+  }
+
+  function sbHeaders(extra){
+    var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+
+  function loadRemote(){
+    return fetch(SB_URL + "/rest/v1/books?select=id,title,author,img_url,sort_order,created_at&order=sort_order.desc,created_at.desc", {
+      headers: sbHeaders(),
+      cache: "no-store"
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(rows){
+      if (!Array.isArray(rows)) throw new Error("bad payload");
+      state.books = rows.filter(isRow).map(normalize).sort(cmp);
+      writeCache(state.books);
+      render();
+    }).catch(function(e){
+      console.warn("books fetch failed", e);
+    });
+  }
+
+  /* toast */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    requestAnimationFrame(function(){ toastEl.classList.add("show"); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove("show");
+      setTimeout(function(){ toastEl.hidden = true; }, 260);
+    }, 2200);
+  }
+
+  /* ── add dialog ── */
+  var addOverlay = document.getElementById("addOverlay");
+  var addForm = document.getElementById("addForm");
+  var fTitle = document.getElementById("fTitle");
+  var fAuthor = document.getElementById("fAuthor");
+  var fImg = document.getElementById("fImg");
+  var addMsg = document.getElementById("addMsg");
+  var addSubmit = document.getElementById("addSubmit");
+  var addBtn = document.getElementById("addBtn");
+  var addCancel = document.getElementById("addCancel");
+  var adding = false;
+
+  function openAdd(){
+    addMsg.textContent = "";
+    addForm.reset();
+    addOverlay.hidden = false;
+    setTimeout(function(){ try { fTitle.focus(); } catch (e) {} }, 30);
+  }
+  function closeAdd(){
+    if (adding) return;
+    addOverlay.hidden = true;
+  }
+
+  addBtn.addEventListener("click", openAdd);
+  addCancel.addEventListener("click", closeAdd);
+  addOverlay.addEventListener("click", function(e){ if (e.target === addOverlay) closeAdd(); });
+
+  addForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (adding) return;
+    var title = fTitle.value.trim();
+    var author = fAuthor.value.trim();
+    var img = fImg.value.trim();
+    if (!title){ addMsg.textContent = "제목을 적어 주세요."; fTitle.focus(); return; }
+    if (img && !isHttpUrl(img)){ addMsg.textContent = "이미지 URL은 https:// 로 시작해야 해요."; fImg.focus(); return; }
+    addMsg.textContent = "";
+
+    var maxOrder = state.books.reduce(function(m, b){ return Math.max(m, Number(b.sort_order) || 0); }, 0);
+    var row = { title: title, author: author, img_url: img, sort_order: maxOrder + 10 };
+
+    adding = true;
+    addSubmit.disabled = true;
+    addSubmit.textContent = "저장 중…";
+
+    fetch(SB_URL + "/rest/v1/books", {
+      method: "POST",
+      headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+      body: JSON.stringify(row)
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(data){
+      var saved = Array.isArray(data) ? data[0] : data;
+      if (!isRow(saved)) throw new Error("bad response");
+      var nb = normalize(saved);
+      state.books = [nb].concat(state.books.filter(function(b){ return b.id !== nb.id; })).sort(cmp);
+      writeCache(state.books);
+      render();
+      adding = false;
+      addSubmit.disabled = false;
+      addSubmit.textContent = "저장";
+      addOverlay.hidden = true;
+      toast("책장에 담았어요");
+    }).catch(function(err){
+      console.warn("add failed", err);
+      adding = false;
+      addSubmit.disabled = false;
+      addSubmit.textContent = "저장";
+      addMsg.textContent = "지금은 저장할 수 없어요. 연결을 확인하고 다시 시도해 주세요.";
+    });
+  });
+
+  /* ── delete confirm ── */
+  var delOverlay = document.getElementById("delOverlay");
+  var delName = document.getElementById("delName");
+  var delOk = document.getElementById("delOk");
+  var delCancel = document.getElementById("delCancel");
+  var pendingDel = null;
+  var deleting = false;
+
+  function openDel(book){
+    pendingDel = book;
+    delName.textContent = book.title;
+    delOk.disabled = false;
+    delOk.textContent = "빼기";
+    delOverlay.hidden = false;
+    setTimeout(function(){ try { delCancel.focus(); } catch (e) {} }, 30);
+  }
+  function closeDel(){
+    if (deleting) return;
+    pendingDel = null;
+    delOverlay.hidden = true;
+  }
+  delCancel.addEventListener("click", closeDel);
+  delOverlay.addEventListener("click", function(e){ if (e.target === delOverlay) closeDel(); });
+
+  listEl.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest(".del") : null;
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var book = null;
+    for (var i = 0; i < state.books.length; i++){ if (state.books[i].id === id){ book = state.books[i]; break; } }
+    if (book) openDel(book);
+  });
+
+  delOk.addEventListener("click", function(){
+    if (!pendingDel || deleting) return;
+    var book = pendingDel;
+    deleting = true;
+    delOk.disabled = true;
+    delOk.textContent = "빼는 중…";
+    fetch(SB_URL + "/rest/v1/books?id=eq." + encodeURIComponent(book.id), {
+      method: "DELETE",
+      headers: sbHeaders({ "Prefer": "return=representation" })
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      state.books = state.books.filter(function(b){ return b.id !== book.id; });
+      writeCache(state.books);
+      render();
+      deleting = false;
+      pendingDel = null;
+      delOverlay.hidden = true;
+      toast("책장에서 뺐어요");
+    }).catch(function(err){
+      console.warn("delete failed", err);
+      deleting = false;
+      delOk.disabled = false;
+      delOk.textContent = "빼기";
+      delOverlay.hidden = true;
+      pendingDel = null;
+      toast("지금은 뺄 수 없어요 · 연결을 확인해 주세요");
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (!addOverlay.hidden) closeAdd();
+    if (!delOverlay.hidden) closeDel();
+  });
+
+  /* ── boot: show cache/fallback at once, then refresh from Supabase ── */
+  var cached = readCache();
+  if (cached !== null){
+    state.books = cached;
+  } else {
+    state.books = FALLBACK.map(function(it, i){
+      return normalize({ id: null, title: it.title, author: it.author, img_url: COVER_BASE + it.img, sort_order: 100 - i * 10, created_at: "" });
+    }).sort(cmp);
+  }
+  render();
+  loadRemote();
+
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) loadRemote();
+  });
+})();
 </script>
 </body>
 </html>
